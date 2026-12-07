@@ -23,7 +23,7 @@ public class ForgedInBlocks {
     public ForgedInBlocks(IEventBus eventBus, ModContainer container) {
         INSTANCE = this;
 
-        container.registerConfig(ModConfig.Type.COMMON, FiBConfigs.SPEC, ModInfo.ID + ".toml");
+        container.registerConfig(ModConfig.Type.LOCAL, FiBConfigs.SPEC, ModInfo.ID + ".toml");
     }
 
 }
