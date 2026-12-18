@@ -29,6 +29,10 @@ public final class ModGameTests {
     private static final Map<Identifier, Consumer<GameTestHelper>> TESTS = new LinkedHashMap<>();
 
     private static void collectTests() {
+        TESTS.put(id("anvil/repair"), AnvilGameTests::repair);
+        TESTS.put(id("anvil/invalid_material"), AnvilGameTests::invalidMaterial);
+        TESTS.put(id("anvil/expensive_repair"), AnvilGameTests::expensiveRepair);
+        TESTS.put(id("anvil/unbreakable"), AnvilGameTests::unbreakable);
         CraftingGameTests.recipes().forEach(recipe ->
                 TESTS.put(id("craft/" + recipe.name()), recipe::test));
         TESTS.put(id("resources"), ResourceGameTests::checkResources);
