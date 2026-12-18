@@ -20,7 +20,7 @@ import java.util.List;
  */
 final class ResourceGameTests {
 
-    private static final String PACK = "mod/" + ModInfo.ID + ":data/" + ModInfo.ID + "/datapacks/overrides";
+    static final String PACK = "mod/" + ModInfo.ID + ":data/" + ModInfo.ID + "/datapacks/overrides";
 
     static void checkModFiles(GameTestHelper helper) {
         var contents = ModList.get().getModContainerById(ModInfo.ID).orElseThrow()

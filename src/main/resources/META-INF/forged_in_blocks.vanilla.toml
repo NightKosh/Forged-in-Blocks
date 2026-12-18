@@ -1,0 +1,8 @@
+["Configs for Forged in Blocks Mod"]
+"Override armors/weapons/tools crafting recipes" = false
+"Anvil repair price is constant" = false
+"Anvil repair price" = 1
+"Anvil repair material price" = 1
+"Remove experience limits" = false
+"Unbreakable Anvil" = false
+"Debug Mode" = false

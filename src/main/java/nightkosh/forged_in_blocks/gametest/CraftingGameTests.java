@@ -60,6 +60,16 @@ final class CraftingGameTests {
             return CraftingInput.of(pattern[0].length(), pattern.length, slots);
         }
 
+        void checkVanilla(GameTestHelper helper) {
+            var level = helper.getLevel();
+            var manager = level.recipeAccess();
+            var match = manager.getRecipeFor(RecipeType.CRAFTING, input(original), level);
+            helper.assertTrue(match.isPresent() && match.get().id().identifier().equals(Identifier.withDefaultNamespace(name)),
+                    "Missing vanilla recipe for " + name);
+            helper.assertTrue(manager.getRecipeFor(RecipeType.CRAFTING, input(block), level).isEmpty(),
+                    "Block recipe still active for " + name);
+        }
+
         void test(GameTestHelper helper) {
             var level = helper.getLevel();
             var manager = level.recipeAccess();

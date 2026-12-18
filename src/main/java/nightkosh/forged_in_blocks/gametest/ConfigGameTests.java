@@ -1,0 +1,91 @@
+package nightkosh.forged_in_blocks.gametest;
+
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.inventory.AnvilMenu;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.AnvilBlock;
+import net.minecraft.world.level.block.Blocks;
+import nightkosh.forged_in_blocks.FiBConfigs;
+
+/**
+ * Forged in Blocks
+ *
+ * @author NightKosh
+ * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
+ */
+final class ConfigGameTests {
+
+    static void customPrices(GameTestHelper helper) {
+        withPrices(() -> AnvilGameTests.repair(helper));
+    }
+
+    static void insufficientMaterials(GameTestHelper helper) {
+        withPrices(() -> {
+            var player = helper.makeMockPlayer(GameType.SURVIVAL);
+            player.giveExperienceLevels(20);
+            var menu = new AnvilMenu(1, player.getInventory());
+            menu.getSlot(0).set(AnvilGameTests.damagedPickaxe());
+            menu.getSlot(1).set(new ItemStack(Items.IRON_INGOT, 2));
+            helper.assertTrue(!menu.getSlot(2).hasItem(), "Two ingots paid for a three-ingot repair");
+            helper.succeed();
+        });
+    }
+
+    private static void withPrices(Runnable test) {
+        int xp = FiBConfigs.ANVIL_REPAIR_PRICE.get();
+        int materials = FiBConfigs.ANVIL_REPAIR_MATERIAL_PRICE.get();
+        try {
+            FiBConfigs.ANVIL_REPAIR_PRICE.set(7);
+            FiBConfigs.ANVIL_REPAIR_MATERIAL_PRICE.set(3);
+            test.run();
+        } finally {
+            FiBConfigs.ANVIL_REPAIR_PRICE.set(xp);
+            FiBConfigs.ANVIL_REPAIR_MATERIAL_PRICE.set(materials);
+        }
+    }
+
+    static void vanillaRecipes(GameTestHelper helper) {
+        helper.assertTrue(!FiBConfigs.OVERRIDE_RECIPES.get(), "Expected recipe overrides disabled");
+        helper.assertTrue(!helper.getLevel().getServer().getPackRepository().getSelectedIds()
+                .contains(ResourceGameTests.PACK), "Override pack still active");
+        CraftingGameTests.recipes().forEach(recipe -> recipe.checkVanilla(helper));
+        helper.succeed();
+    }
+
+    static void vanillaRepair(GameTestHelper helper) {
+        var menu = new AnvilMenu(1, helper.makeMockPlayer(GameType.SURVIVAL).getInventory());
+        var tool = AnvilGameTests.damagedPickaxe();
+        int expected = tool.getDamageValue() - 2 * (tool.getMaxDamage() / 4);
+        menu.getSlot(0).set(tool);
+        menu.getSlot(1).set(new ItemStack(Items.IRON_INGOT, 2));
+        var result = menu.getSlot(2).getItem();
+        helper.assertTrue(result.is(Items.IRON_PICKAXE) && result.getDamageValue() == expected
+                && menu.getCost() == 2 && menu.repairItemCountCost == 2, "Expected vanilla partial repair");
+        helper.succeed();
+    }
+
+    static void vanillaLimit(GameTestHelper helper) {
+        var player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.giveExperienceLevels(100);
+        var menu = new AnvilMenu(1, player.getInventory());
+        var tool = AnvilGameTests.damagedPickaxe();
+        tool.set(DataComponents.REPAIR_COST, 63);
+        menu.getSlot(0).set(tool);
+        menu.getSlot(1).set(AnvilGameTests.damagedPickaxe());
+        helper.assertTrue(menu.getCost() >= 40 && !menu.getSlot(2).hasItem(), "Vanilla level cap missing");
+        helper.succeed();
+    }
+
+    static void vanillaWear(GameTestHelper helper) {
+        var chipped = AnvilBlock.damage(Blocks.ANVIL.defaultBlockState());
+        helper.assertTrue(chipped != null && chipped.is(Blocks.CHIPPED_ANVIL), "Anvil did not chip");
+        var damaged = AnvilBlock.damage(chipped);
+        helper.assertTrue(damaged != null && damaged.is(Blocks.DAMAGED_ANVIL), "Anvil did not degrade");
+        helper.assertTrue(AnvilBlock.damage(damaged) == null, "Damaged anvil did not break");
+        helper.succeed();
+    }
+
+}

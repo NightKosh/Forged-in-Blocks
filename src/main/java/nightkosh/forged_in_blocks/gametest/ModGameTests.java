@@ -29,6 +29,29 @@ public final class ModGameTests {
     private static final Map<Identifier, Consumer<GameTestHelper>> TESTS = new LinkedHashMap<>();
 
     private static void collectTests() {
+        if (Boolean.getBoolean("forged_in_blocks.vanillaTests")) {
+            TESTS.put(id("config/vanilla_recipes"), ConfigGameTests::vanillaRecipes);
+            TESTS.put(id("config/vanilla_repair"), ConfigGameTests::vanillaRepair);
+            TESTS.put(id("config/vanilla_limit"), ConfigGameTests::vanillaLimit);
+            TESTS.put(id("config/vanilla_wear"), ConfigGameTests::vanillaWear);
+            return;
+        }
+        TESTS.put(id("anvil/enchanted_tool"), AnvilGameTests::enchantedTool);
+        TESTS.put(id("anvil/named_tool"), AnvilGameTests::namedTool);
+        TESTS.put(id("anvil/undamaged_tool"), AnvilGameTests::undamagedTool);
+        TESTS.put(id("anvil/insufficient_experience"), AnvilGameTests::insufficientExperience);
+        TESTS.put(id("anvil/cancel_repair"), AnvilGameTests::cancelRepair);
+        TESTS.put(id("anvil/enchanted_book"), AnvilGameTests::enchantedBook);
+        TESTS.put(id("anvil/combine_tools"), AnvilGameTests::combineTools);
+        TESTS.put(id("anvil/rename"), AnvilGameTests::rename);
+        TESTS.put(id("anvil/repair_materials"), AnvilGameTests::repairMaterials);
+        TESTS.put(id("config/custom_prices"), ConfigGameTests::customPrices);
+        TESTS.put(id("config/insufficient_materials"), ConfigGameTests::insufficientMaterials);
+        TESTS.put(id("exploit/repeated_pickup"), AnvilExploitGameTests::repeatedPickup);
+        TESTS.put(id("exploit/quick_move"), AnvilExploitGameTests::quickMove);
+        TESTS.put(id("exploit/replace_material"), AnvilExploitGameTests::replaceMaterial);
+        TESTS.put(id("exploit/remove_input"), AnvilExploitGameTests::removeInput);
+        TESTS.put(id("exploit/close_menu"), AnvilExploitGameTests::closeMenu);
         TESTS.put(id("anvil/repair"), AnvilGameTests::repair);
         TESTS.put(id("anvil/invalid_material"), AnvilGameTests::invalidMaterial);
         TESTS.put(id("anvil/expensive_repair"), AnvilGameTests::expensiveRepair);

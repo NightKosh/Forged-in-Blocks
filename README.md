@@ -57,3 +57,7 @@ The mod fits perfectly into vanilla-plus modpacks, hardcore survival worlds, and
     ```
         gradlew runGameTestServer
     ```
+   with vanillaGameTests
+    ```
+        gradlew runGameTestServer -PvanillaGameTests
+    ```

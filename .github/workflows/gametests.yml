@@ -23,6 +23,10 @@ jobs:
         run: |
           bash ./gradlew runGameTestServer --console=plain --stacktrace
           grep -F "Running test environment 'forged_in_blocks:default'" runs/gameTestServer/logs/latest.log
+      - name: Verify vanilla behavior with mod features disabled
+        run: |
+          bash ./gradlew runGameTestServer -PvanillaGameTests --console=plain --stacktrace
+          grep -F "Running test environment 'forged_in_blocks:default'" runs/vanillaGameTests/logs/latest.log
       - name: Upload server logs on failure
         if: failure()
         uses: actions/upload-artifact@v4

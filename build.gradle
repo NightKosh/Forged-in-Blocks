@@ -64,6 +64,10 @@ runs {
     // By default, the server will crash when no gametests are provided.
     // The gametest system is also enabled by default for other run configs under the /test command.
     gameTestServer {
+        if (project.hasProperty('vanillaGameTests')) {
+            workingDirectory project.file('runs/vanillaGameTests')
+            systemProperty 'forged_in_blocks.vanillaTests', 'true'
+        }
         systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
     }
 
@@ -123,7 +127,9 @@ dependencies {
 // A missing property will result in an error. Properties are expanded using ${} Groovy notation.
 // When "copyIdeResources" is enabled, this will also run before the game launches in IDE environments.
 // See https://docs.gradle.org/current/dsl/org.gradle.language.jvm.tasks.ProcessResources.html
+def vanillaTestConfig = "META-INF/${mod_id}.vanilla.toml"
 tasks.withType(ProcessResources).configureEach {
+    exclude vanillaTestConfig
     var replaceProperties = [
             minecraft_version      : minecraft_version,
             minecraft_version_range: minecraft_version_range,
@@ -165,5 +171,16 @@ idea {
     module {
         downloadSources = true
         downloadJavadoc = true
+    }
+}
+
+if (project.hasProperty('vanillaGameTests')) {
+    def prepareVanillaConfig = tasks.register('prepareVanillaConfig', Copy) {
+        from "src/main/resources/${vanillaTestConfig}"
+        rename { name -> name.replace('.vanilla.toml', '.toml') }
+        into 'runs/vanillaGameTests/config'
+    }
+    tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+        dependsOn prepareVanillaConfig
     }
 }
