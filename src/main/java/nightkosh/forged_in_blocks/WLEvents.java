@@ -52,11 +52,16 @@ public class WLEvents {
                 !itemToRepair.getItem().equals(material.getItem()) &&
                 itemToRepair.isValidRepairItem(material)) {
             if (FiBConfigs.ANVIL_CONSTANT_PRICE.get()) {
+                int materialCost = FiBConfigs.ANVIL_REPAIR_MATERIAL_PRICE.get();
+                if (material.getCount() < materialCost) {
+                    event.setCanceled(true);
+                    return;
+                }
                 if (FiBConfigs.DEBUG_MODE.get()) {
                     LOGGER.info("AnvilUpdateEvent triggered. Going to change repair experience cost");
                 }
                 event.setXpCost(FiBConfigs.ANVIL_REPAIR_PRICE.get());
-                event.setMaterialCost(FiBConfigs.ANVIL_REPAIR_MATERIAL_PRICE.get());
+                event.setMaterialCost(materialCost);
                 itemToRepair.setDamageValue(0);
                 event.setOutput(itemToRepair);
             }
