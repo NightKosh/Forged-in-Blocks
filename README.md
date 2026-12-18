@@ -28,3 +28,32 @@ The mod fits perfectly into vanilla-plus modpacks, hardcore survival worlds, and
 * Does not add new items.
 * Works by overriding vanilla crafting recipes.
 * May conflict with other datapacks or mods that modify the same recipes (priority is determined by load order).
+
+## Requirements
+1. [NeoForge](https://neoforged.net/) (check "build.gradle" file to know required NeoForge version)
+2. [Jdk 25.0.1](https://jdk.java.net/archive/) (do not forget to enable its support in your IDE)
+3. [Gradle 9.2.1](https://gradle.org/releases/)
+
+## Get started
+1. Clone mod repository
+2. Download NeoForge
+3. Download MDK from NeoForge
+4. Import mod to your ide as "new Gradle project"
+
+## Gradle commands
+1. Running client
+    ```
+        gradlew runClient
+    ```
+2. Running Server
+    ```
+        gradlew runServer
+    ```
+3. Build mod as .jar file
+    ```
+        gradlew build
+    ```
+4. Run tests
+    ```
+        gradlew runGameTestServer
+    ```
