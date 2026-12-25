@@ -24,6 +24,9 @@ public class ForgedInBlocks {
         INSTANCE = this;
 
         container.registerConfig(ModConfig.Type.LOCAL, FiBConfigs.SPEC, ModInfo.ID + ".toml");
+
+        FIBItems.register(eventBus);
+        FIBTabs.register(eventBus);
     }
 
 }
