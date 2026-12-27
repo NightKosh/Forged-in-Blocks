@@ -1,5 +1,6 @@
 package nightkosh.forged_in_blocks.gametest;
 
+import com.electronwill.nightconfig.core.Config;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.inventory.AnvilMenu;
@@ -47,18 +48,32 @@ final class ConfigGameTests {
         }
     }
 
-    static void vanillaRecipes(GameTestHelper helper) {
-        var smithing = Boolean.getBoolean("forged_in_blocks.smithingTests");
-        var expected = smithing ? FiBConfigs.RecipeMode.SMITHING : FiBConfigs.RecipeMode.VANILLA;
+    static void recipeMode(GameTestHelper helper, FiBConfigs.RecipeMode expected) {
         helper.assertTrue(FiBConfigs.RECIPE_MODE.get() == expected, "Expected recipe mode " + expected);
-        ResourceGameTests.checkSmithingPack(helper, smithing);
-        helper.assertTrue(!helper.getLevel().getServer().getPackRepository().getSelectedIds()
-                .contains(ResourceGameTests.PACK), "Override pack still active");
-        for (var recipe : CraftingGameTests.recipes()) {
-            if (!smithing) recipe.checkVanilla(helper);
-            else if (recipe.name().equals("shield")) recipe.checkBlocks(helper);
-            else recipe.checkSmithing(helper);
+        ResourceGameTests.checkSmithingPack(helper, expected == FiBConfigs.RecipeMode.SMITHING);
+        var selected = helper.getLevel().getServer().getPackRepository().getSelectedIds();
+        helper.assertTrue(selected.contains(ResourceGameTests.PACK) == (expected == FiBConfigs.RecipeMode.BLOCKS),
+                "Unexpected block recipe pack selection");
+        helper.succeed();
+    }
+
+    static void migration(GameTestHelper helper) {
+        var legacy = "Configs for Forged in Blocks Mod.Override armors/weapons/tools crafting recipes";
+        var mode = "Configs for Forged in Blocks Mod.RecipeMode";
+        var config = Config.inMemory();
+        helper.assertTrue(!FiBConfigs.migrateRecipeMode(config), "Empty config changed");
+        for (boolean enabled : new boolean[]{true, false}) {
+            config.clear();
+            config.set(legacy, enabled);
+            var expected = enabled ? "BLOCKS" : "VANILLA";
+            helper.assertTrue(FiBConfigs.migrateRecipeMode(config) && expected.equals(config.get(mode))
+                    && !config.contains(legacy), "Failed to migrate legacy setting to " + expected);
+            helper.assertTrue(!FiBConfigs.migrateRecipeMode(config), "Repeated migration changed config");
         }
+        config.set(mode, "SMITHING");
+        config.set(legacy, false);
+        helper.assertTrue(!FiBConfigs.migrateRecipeMode(config) && "SMITHING".equals(config.get(mode)),
+                "Legacy setting overrode explicit recipe mode");
         helper.succeed();
     }
 

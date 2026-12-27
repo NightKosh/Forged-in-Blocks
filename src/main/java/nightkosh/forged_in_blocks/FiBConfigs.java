@@ -1,5 +1,6 @@
 package nightkosh.forged_in_blocks;
 
+import com.electronwill.nightconfig.core.Config;
 import com.electronwill.nightconfig.core.file.CommentedFileConfig;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.common.ModConfigSpec;
@@ -63,13 +64,7 @@ public class FiBConfigs {
         if (Files.isRegularFile(path)) {
             try (var config = CommentedFileConfig.builder(path).sync().build()) {
                 config.load();
-                var legacy = SECTION + ".Override armors/weapons/tools crafting recipes";
-                var mode = SECTION + ".RecipeMode";
-                if (!config.contains(mode) && config.get(legacy) instanceof Boolean enabled) {
-                    config.set(mode, (enabled ?
-                            RecipeMode.BLOCKS :
-                            RecipeMode.VANILLA).name());
-                    config.remove(legacy);
+                if (migrateRecipeMode(config)) {
                     config.save();
                 }
             } catch (RuntimeException e) {
@@ -78,4 +73,14 @@ public class FiBConfigs {
         }
     }
 
+    public static boolean migrateRecipeMode(Config config) {
+        var legacy = SECTION + ".Override armors/weapons/tools crafting recipes";
+        var mode = SECTION + ".RecipeMode";
+        if (config.contains(mode) || !(config.get(legacy) instanceof Boolean enabled)) {
+            return false;
+        }
+        config.set(mode, (enabled ? RecipeMode.BLOCKS : RecipeMode.VANILLA).name());
+        config.remove(legacy);
+        return true;
+    }
 }

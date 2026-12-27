@@ -170,11 +170,6 @@ final class CraftingGameTests {
                     "Wrong additional block accepted for " + name);
         }
 
-        void test(GameTestHelper helper) {
-            checkBlocks(helper);
-            helper.succeed();
-        }
-
         void checkBlocks(GameTestHelper helper) {
             var level = helper.getLevel();
             var manager = level.recipeAccess();

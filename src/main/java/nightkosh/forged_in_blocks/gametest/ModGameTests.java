@@ -11,6 +11,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.gametest.GameTestHooks;
 import net.neoforged.neoforge.registries.RegisterEvent;
+import nightkosh.forged_in_blocks.FiBConfigs.RecipeMode;
 import nightkosh.forged_in_blocks.ModInfo;
 
 import java.util.LinkedHashMap;
@@ -29,11 +30,23 @@ public final class ModGameTests {
     private static final Map<Identifier, Consumer<GameTestHelper>> TESTS = new LinkedHashMap<>();
 
     private static void collectTests() {
-        if (Boolean.getBoolean("forged_in_blocks.vanillaTests")) {
-            if (Boolean.getBoolean("forged_in_blocks.smithingTests")) {
-                TESTS.put(id("smithing/chainmail"), CraftingGameTests::chainmail);
-            }
-            TESTS.put(id("config/vanilla_recipes"), ConfigGameTests::vanillaRecipes);
+        var mode = RecipeMode.valueOf(System.getProperty("forged_in_blocks.testMode", "BLOCKS"));
+        TESTS.put(id("config/recipe_mode"), helper -> ConfigGameTests.recipeMode(helper, mode));
+        TESTS.put(id("config/migration"), ConfigGameTests::migration);
+        for (var recipe : CraftingGameTests.recipes()) {
+            TESTS.put(id("craft/" + recipe.name()), helper -> {
+                switch (mode) {
+                    case VANILLA -> recipe.checkVanilla(helper);
+                    case BLOCKS -> recipe.checkBlocks(helper);
+                    case SMITHING -> {
+                        if (recipe.name().equals("shield")) recipe.checkBlocks(helper);
+                        else recipe.checkSmithing(helper);
+                    }
+                }
+                helper.succeed();
+            });
+        }
+        if (mode == RecipeMode.VANILLA) {
             TESTS.put(id("config/vanilla_repair"), ConfigGameTests::vanillaRepair);
             TESTS.put(id("config/vanilla_limit"), ConfigGameTests::vanillaLimit);
             TESTS.put(id("config/vanilla_wear"), ConfigGameTests::vanillaWear);
@@ -59,9 +72,11 @@ public final class ModGameTests {
         TESTS.put(id("anvil/invalid_material"), AnvilGameTests::invalidMaterial);
         TESTS.put(id("anvil/expensive_repair"), AnvilGameTests::expensiveRepair);
         TESTS.put(id("anvil/unbreakable"), AnvilGameTests::unbreakable);
-        CraftingGameTests.recipes().forEach(recipe ->
-                TESTS.put(id("craft/" + recipe.name()), recipe::test));
-        TESTS.put(id("resources"), ResourceGameTests::checkResources);
+        if (mode == RecipeMode.SMITHING) {
+            TESTS.put(id("smithing/chainmail"), CraftingGameTests::chainmail);
+        } else {
+            TESTS.put(id("resources"), ResourceGameTests::checkResources);
+        }
         TESTS.put(id("mod_files"), ResourceGameTests::checkModFiles);
     }
 

@@ -30,6 +30,13 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 //minecraft.accessTransformers.file rootProject.file('src/main/resources/META-INF/accesstransformer.cfg')
 //minecraft.accessTransformers.entry public net.minecraft.client.Minecraft textureManager # textureManager
 
+if (project.hasProperty('vanillaGameTests') && project.hasProperty('smithingGameTests')) {
+    throw new GradleException('Choose only one GameTest recipe mode per run.')
+}
+def recipeTestMode = project.hasProperty('vanillaGameTests') ? 'VANILLA' :
+        project.hasProperty('smithingGameTests') ? 'SMITHING' : 'BLOCKS'
+def testRunDir = file("runs/" + [BLOCKS: 'gameTestServer', VANILLA: 'vanillaGameTests', SMITHING: 'smithingGameTests'][recipeTestMode])
+
 // Default run configurations.
 // These can be tweaked, removed, or duplicated as needed.
 runs {
@@ -64,11 +71,8 @@ runs {
     // By default, the server will crash when no gametests are provided.
     // The gametest system is also enabled by default for other run configs under the /test command.
     gameTestServer {
-        if (project.hasProperty('vanillaGameTests') || project.hasProperty('smithingGameTests')) {
-            workingDirectory project.file(project.hasProperty('smithingGameTests') ? 'runs/smithingGameTests' : 'runs/vanillaGameTests')
-            systemProperty 'forged_in_blocks.smithingTests', project.hasProperty('smithingGameTests').toString()
-            systemProperty 'forged_in_blocks.vanillaTests', 'true'
-        }
+        workingDirectory testRunDir
+        systemProperty 'forged_in_blocks.testMode', recipeTestMode
         systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
     }
 
@@ -128,9 +132,7 @@ dependencies {
 // A missing property will result in an error. Properties are expanded using ${} Groovy notation.
 // When "copyIdeResources" is enabled, this will also run before the game launches in IDE environments.
 // See https://docs.gradle.org/current/dsl/org.gradle.language.jvm.tasks.ProcessResources.html
-def vanillaTestConfig = "META-INF/${mod_id}.vanilla.toml"
 tasks.withType(ProcessResources).configureEach {
-    exclude vanillaTestConfig
     var replaceProperties = [
             minecraft_version      : minecraft_version,
             minecraft_version_range: minecraft_version_range,
@@ -175,29 +177,19 @@ idea {
     }
 }
 
-if (project.hasProperty('vanillaGameTests') || project.hasProperty('smithingGameTests')) {
-    def prepareVanillaConfig = tasks.register('prepareVanillaConfig', Copy) {
-        from "src/main/resources/${vanillaTestConfig}"
-        rename { name -> name.replace('.vanilla.toml', '.toml') }
-        if (project.hasProperty('smithingGameTests')) {
-            filter { line -> line.startsWith('"Override armors/') ? 'RecipeMode = "SMITHING"' : line }
-            into 'runs/smithingGameTests/config'
-        } else {
-            into 'runs/vanillaGameTests/config'
-        }
-    }
-    tasks.matching { it.name == 'runGameTestServer' }.configureEach {
-        dependsOn prepareVanillaConfig
-    }
-} else {
-    // The full crafting suite exercises BLOCKS even on a fresh checkout.
-    def blocksConfig = file("runs/gameTestServer/config/${mod_id}.toml")
-    tasks.matching { it.name == 'runGameTestServer' }.configureEach {
-        doFirst {
-            if (!blocksConfig.exists()) {
-                blocksConfig.parentFile.mkdirs()
-                blocksConfig.text = '["Configs for Forged in Blocks Mod"]\nRecipeMode = "BLOCKS"\n'
-            }
-        }
+def testConfig = new File(testRunDir, "config/${mod_id}.toml")
+def customAnvil = recipeTestMode != 'VANILLA'
+tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+    doFirst {
+        testConfig.parentFile.mkdirs()
+        testConfig.text = """["Configs for Forged in Blocks Mod"]
+RecipeMode = "${recipeTestMode}"
+"Anvil repair price is constant" = ${customAnvil}
+"Anvil repair price" = 1
+"Anvil repair material price" = 1
+"Remove experience limits" = ${customAnvil}
+"Unbreakable Anvil" = ${customAnvil}
+"Debug Mode" = false
+"""
     }
 }
