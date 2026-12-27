@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "forged_in_blocks:upgrade_iron_v1",
+  "base": "minecraft:chainmail_chestplate",
+  "addition": "minecraft:iron_block",
+  "result": {
+    "id": "minecraft:iron_chestplate",
+    "components": {
+      "minecraft:damage": 0
+    }
+  }
+}

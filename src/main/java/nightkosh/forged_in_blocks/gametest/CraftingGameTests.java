@@ -26,7 +26,7 @@ final class CraftingGameTests {
         var level = helper.getLevel();
         var manager = level.recipeAccess();
         var fragment = weave(helper, 1, "ICICLCICI");
-        var small = weave(helper, 2, " F FLF");
+        var small = weave(helper, 2, " F FLF I ");
         var large = weave(helper, 3, "FFFFLF F ");
         for (String part : List.of("boots", "helmet", "leggings", "chestplate")) {
             boolean heavy = part.equals("leggings") || part.equals("chestplate");
@@ -40,10 +40,15 @@ final class CraftingGameTests {
                     Identifier.withDefaultNamespace("chainmail_" + part)) && !result.isDamaged(), "Wrong chainmail " + part);
             var wrong = new SmithingRecipeInput(template, base, extra ? ItemStack.EMPTY : fragment);
             helper.assertTrue(manager.getRecipeFor(RecipeType.SMITHING, wrong, level).isEmpty(), "Wrong cost for " + part);
-            var iron = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(
-                    ModInfo.ID, heavy ? "upgrade_iron_v3" : "upgrade_iron_v2")));
+            result.setDamageValue(10);
+            var iron = new ItemStack(nightkosh.forged_in_blocks.FIBItems.UPGRADE_IRON_V1.get());
             var next = new SmithingRecipeInput(iron, result, extra ? new ItemStack(Items.IRON_BLOCK) : ItemStack.EMPTY);
-            helper.assertTrue(manager.getRecipeFor(RecipeType.SMITHING, next, level).isEmpty(), "Chainmail upgrades to iron");
+            var upgraded = manager.getRecipeFor(RecipeType.SMITHING, next, level).orElseThrow().value().assemble(next);
+            helper.assertTrue(BuiltInRegistries.ITEM.getKey(upgraded.getItem()).equals(
+                    Identifier.withDefaultNamespace("iron_" + part)) && !upgraded.isDamaged(), "Wrong iron " + part);
+            var wrongCost = new SmithingRecipeInput(iron, result, extra ? ItemStack.EMPTY : new ItemStack(Items.IRON_BLOCK));
+            helper.assertTrue(manager.getRecipeFor(RecipeType.SMITHING, wrongCost, level).isEmpty(),
+                    "Wrong iron block cost for chainmail " + part);
         }
         helper.succeed();
     }
