@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "forged_in_blocks:upgrade_chainmail_v3",
+  "base": "minecraft:leather_chestplate",
+  "addition": "forged_in_blocks:upgrade_chainmail_v1",
+  "result": {
+    "id": "minecraft:chainmail_chestplate",
+    "components": {
+      "minecraft:damage": 0
+    }
+  }
+}

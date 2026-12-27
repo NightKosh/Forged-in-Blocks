@@ -22,6 +22,48 @@ import java.util.List;
  */
 final class CraftingGameTests {
 
+    static void chainmail(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var manager = level.recipeAccess();
+        var fragment = weave(helper, 1, "ICICLCICI");
+        var small = weave(helper, 2, " F FLF");
+        var large = weave(helper, 3, "FFFFLF F ");
+        for (String part : List.of("boots", "helmet", "leggings", "chestplate")) {
+            boolean heavy = part.equals("leggings") || part.equals("chestplate");
+            boolean extra = part.equals("helmet") || part.equals("chestplate");
+            var base = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace("leather_" + part)));
+            base.setDamageValue(10);
+            var template = heavy ? large : small;
+            var input = new SmithingRecipeInput(template, base, extra ? fragment : ItemStack.EMPTY);
+            var result = manager.getRecipeFor(RecipeType.SMITHING, input, level).orElseThrow().value().assemble(input);
+            helper.assertTrue(BuiltInRegistries.ITEM.getKey(result.getItem()).equals(
+                    Identifier.withDefaultNamespace("chainmail_" + part)) && !result.isDamaged(), "Wrong chainmail " + part);
+            var wrong = new SmithingRecipeInput(template, base, extra ? ItemStack.EMPTY : fragment);
+            helper.assertTrue(manager.getRecipeFor(RecipeType.SMITHING, wrong, level).isEmpty(), "Wrong cost for " + part);
+            var iron = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(
+                    ModInfo.ID, heavy ? "upgrade_iron_v3" : "upgrade_iron_v2")));
+            var next = new SmithingRecipeInput(iron, result, extra ? new ItemStack(Items.IRON_BLOCK) : ItemStack.EMPTY);
+            helper.assertTrue(manager.getRecipeFor(RecipeType.SMITHING, next, level).isEmpty(), "Chainmail upgrades to iron");
+        }
+        helper.succeed();
+    }
+
+    private static ItemStack weave(GameTestHelper helper, int tier, String pattern) {
+        var level = helper.getLevel();
+        var grid = CraftingInput.of(3, pattern.length() / 3, pattern.chars().mapToObj(c -> switch (c) {
+            case 'I' -> new ItemStack(Items.IRON_INGOT);
+            case 'C' -> new ItemStack(Items.IRON_CHAIN);
+            case 'L' -> new ItemStack(Items.LEATHER);
+            case 'F' -> new ItemStack(nightkosh.forged_in_blocks.FIBItems.UPGRADE_CHAINMAIL_V1.get());
+            default -> ItemStack.EMPTY;
+        }).toList());
+        var result = level.recipeAccess().getRecipeFor(RecipeType.CRAFTING, grid, level).orElseThrow().value().assemble(grid);
+        var expected = Identifier.fromNamespaceAndPath(ModInfo.ID, "upgrade_chainmail_v" + tier);
+        helper.assertTrue(result.getCount() == 1 && BuiltInRegistries.ITEM.getKey(result.getItem()).equals(expected),
+                "Wrong chainmail upgrade V" + tier);
+        return result;
+    }
+
     static List<RecipeCase> recipes() {
         var cases = new ArrayList<RecipeCase>();
         addEquipment(cases, "copper", Items.COPPER_BLOCK.weathering().unaffected(), Items.COPPER_INGOT);

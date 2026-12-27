@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "forged_in_blocks:upgrade_chainmail_v2",
+  "base": "minecraft:leather_helmet",
+  "addition": "forged_in_blocks:upgrade_chainmail_v1",
+  "result": {
+    "id": "minecraft:chainmail_helmet",
+    "components": {
+      "minecraft:damage": 0
+    }
+  }
+}

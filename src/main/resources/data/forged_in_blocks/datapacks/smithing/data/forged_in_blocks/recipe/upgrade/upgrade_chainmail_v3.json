@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "U": "forged_in_blocks:upgrade_chainmail_v1",
+    "L": "minecraft:leather"
+  },
+  "pattern": [
+    "UUU",
+    "ULU",
+    " U "
+  ],
+  "result": {
+    "id": "forged_in_blocks:upgrade_chainmail_v3"
+  }
+}

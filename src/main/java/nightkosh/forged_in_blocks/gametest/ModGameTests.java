@@ -30,6 +30,9 @@ public final class ModGameTests {
 
     private static void collectTests() {
         if (Boolean.getBoolean("forged_in_blocks.vanillaTests")) {
+            if (Boolean.getBoolean("forged_in_blocks.smithingTests")) {
+                TESTS.put(id("smithing/chainmail"), CraftingGameTests::chainmail);
+            }
             TESTS.put(id("config/vanilla_recipes"), ConfigGameTests::vanillaRecipes);
             TESTS.put(id("config/vanilla_repair"), ConfigGameTests::vanillaRepair);
             TESTS.put(id("config/vanilla_limit"), ConfigGameTests::vanillaLimit);
