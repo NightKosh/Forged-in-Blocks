@@ -3,15 +3,16 @@
   "category": "equipment",
   "key": {
     "C": "minecraft:copper_ingot",
-    "B": "minecraft:iron_block"
+    "B": "minecraft:iron_block",
+    "I": "minecraft:iron_ingot"
   },
   "pattern": [
-    "BBB",
+    "III",
     "BCB",
-    "BBB"
+    "III"
   ],
   "result": {
     "count": 1,
-    "id": "forged_in_blocks:upgrade_iron_v3"
+    "id": "forged_in_blocks:upgrade_iron_v1"
   }
 }

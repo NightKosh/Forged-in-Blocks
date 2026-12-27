@@ -48,7 +48,10 @@ final class ConfigGameTests {
     }
 
     static void vanillaRecipes(GameTestHelper helper) {
-        helper.assertTrue(!FiBConfigs.OVERRIDE_RECIPES.get(), "Expected recipe overrides disabled");
+        var smithing = Boolean.getBoolean("forged_in_blocks.smithingTests");
+        var expected = smithing ? FiBConfigs.RecipeMode.SMITHING : FiBConfigs.RecipeMode.VANILLA;
+        helper.assertTrue(FiBConfigs.RECIPE_MODE.get() == expected, "Expected recipe mode " + expected);
+        ResourceGameTests.checkSmithingPack(helper, smithing);
         helper.assertTrue(!helper.getLevel().getServer().getPackRepository().getSelectedIds()
                 .contains(ResourceGameTests.PACK), "Override pack still active");
         CraftingGameTests.recipes().forEach(recipe -> recipe.checkVanilla(helper));

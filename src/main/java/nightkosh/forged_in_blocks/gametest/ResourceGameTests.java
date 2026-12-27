@@ -46,9 +46,20 @@ final class ResourceGameTests {
         helper.succeed();
     }
 
+    static void checkSmithingPack(GameTestHelper helper, boolean expected) {
+        var server = helper.getLevel().getServer();
+        var pack = "mod/" + ModInfo.ID + ":data/" + ModInfo.ID + "/datapacks/smithing";
+        helper.assertTrue(server.getPackRepository().getSelectedIds().contains(pack) == expected,
+                "Unexpected smithing pack selection");
+        var path = Identifier.fromNamespaceAndPath(ModInfo.ID, "recipe/upgrade/upgrade_copper_v1.json");
+        helper.assertTrue(server.getResourceManager().getResource(path).isPresent() == expected,
+                "Unexpected upgrade recipe availability");
+    }
+
     static void checkResources(GameTestHelper helper) {
         var server = helper.getLevel().getServer();
         helper.assertTrue(server.getPackRepository().getSelectedIds().contains(PACK), "Inactive pack " + PACK);
+        checkSmithingPack(helper, false);
         var resources = server.getResourceManager();
         for (var recipe : CraftingGameTests.recipes()) {
             var path = Identifier.withDefaultNamespace("recipe/" + recipe.name() + ".json");

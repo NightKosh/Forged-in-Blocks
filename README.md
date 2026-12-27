@@ -6,6 +6,16 @@ Forged in Blocks is a datapack that rethinks early-game progression in Minecraft
 
 Instead of crafting armor, weapons, and tools from ingots, their recipes now require metal blocks. Equipment is no longer an instant upgrade — it becomes the result of a significant investment of resources.
 
+## Recipe modes
+
+Set `RecipeMode` in `config/forged_in_blocks.toml` and restart the game or server.
+
+* `BLOCKS` (default) enables the equipment recipes described below.
+* `VANILLA` leaves crafting recipes unchanged.
+* `SMITHING` currently adds only the preliminary copper and iron upgrade item recipes. Equipment still uses vanilla recipes.
+
+The old recipe toggle migrates automatically to `BLOCKS` when enabled and `VANILLA` when disabled. Anvil settings are independent.
+
 ## What changes
 
 * Armor, tools, weapons, and shields made of copper, iron, gold, and diamond are now crafted from blocks instead of ingots.

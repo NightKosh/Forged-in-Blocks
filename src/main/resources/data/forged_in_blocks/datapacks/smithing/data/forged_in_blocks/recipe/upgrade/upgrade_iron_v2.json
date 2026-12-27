@@ -7,12 +7,12 @@
     "I": "minecraft:iron_ingot"
   },
   "pattern": [
-    "III",
+    "IBI",
     "BCB",
-    "III"
+    "IBI"
   ],
   "result": {
     "count": 1,
-    "id": "forged_in_blocks:upgrade_iron_v1"
+    "id": "forged_in_blocks:upgrade_iron_v2"
   }
 }

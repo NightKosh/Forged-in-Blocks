@@ -1,6 +1,10 @@
 package nightkosh.forged_in_blocks;
 
+import com.electronwill.nightconfig.core.file.CommentedFileConfig;
+import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.common.ModConfigSpec;
+
+import java.nio.file.Files;
 
 /**
  * Forged in Blocks
@@ -13,8 +17,9 @@ public class FiBConfigs {
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
-    // mob cap
-    public static ModConfigSpec.ConfigValue<Boolean> OVERRIDE_RECIPES;
+    private static final String SECTION = "Configs for Forged in Blocks Mod";
+    public enum RecipeMode { SMITHING, BLOCKS, VANILLA }
+    public static final ModConfigSpec.EnumValue<RecipeMode> RECIPE_MODE;
 
     // anvil
     public static ModConfigSpec.ConfigValue<Boolean> ANVIL_CONSTANT_PRICE;
@@ -27,10 +32,15 @@ public class FiBConfigs {
     public static ModConfigSpec.ConfigValue<Boolean> DEBUG_MODE;
 
     static {
-        BUILDER.push("Configs for Forged in Blocks Mod");
+        BUILDER.push(SECTION);
 
         // recipes
-        OVERRIDE_RECIPES = BUILDER.define("Override armors/weapons/tools crafting recipes", true);
+        RECIPE_MODE = BUILDER.comment("SMITHING enables preliminary upgrade recipes only. ",
+                        "BLOCKS requires resource blocks for equipment. ",
+                        "VANILLA leaves recipes unchanged. ",
+                        "Restart the game or server after changing this setting.")
+                .gameRestart()
+                .defineEnum("RecipeMode", RecipeMode.SMITHING);
 
         // anvil
         ANVIL_CONSTANT_PRICE = BUILDER.define("Anvil repair price is constant", true);
@@ -45,6 +55,27 @@ public class FiBConfigs {
 
         BUILDER.pop();
         SPEC = BUILDER.build();
+    }
+
+    public static void migrateRecipeMode() {
+        // Should be run before NeoForge removes unrecognized keys during config validation.
+        var path = FMLPaths.CONFIGDIR.get().resolve(ModInfo.ID + ".toml");
+        if (Files.isRegularFile(path)) {
+            try (var config = CommentedFileConfig.builder(path).sync().build()) {
+                config.load();
+                var legacy = SECTION + ".Override armors/weapons/tools crafting recipes";
+                var mode = SECTION + ".RecipeMode";
+                if (!config.contains(mode) && config.get(legacy) instanceof Boolean enabled) {
+                    config.set(mode, (enabled ?
+                            RecipeMode.BLOCKS :
+                            RecipeMode.VANILLA).name());
+                    config.remove(legacy);
+                    config.save();
+                }
+            } catch (RuntimeException e) {
+                ForgedInBlocks.LOGGER.warn("Could not migrate recipe mode in {}", path, e);
+            }
+        }
     }
 
 }

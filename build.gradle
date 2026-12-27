@@ -64,8 +64,9 @@ runs {
     // By default, the server will crash when no gametests are provided.
     // The gametest system is also enabled by default for other run configs under the /test command.
     gameTestServer {
-        if (project.hasProperty('vanillaGameTests')) {
-            workingDirectory project.file('runs/vanillaGameTests')
+        if (project.hasProperty('vanillaGameTests') || project.hasProperty('smithingGameTests')) {
+            workingDirectory project.file(project.hasProperty('smithingGameTests') ? 'runs/smithingGameTests' : 'runs/vanillaGameTests')
+            systemProperty 'forged_in_blocks.smithingTests', project.hasProperty('smithingGameTests').toString()
             systemProperty 'forged_in_blocks.vanillaTests', 'true'
         }
         systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
@@ -174,11 +175,16 @@ idea {
     }
 }
 
-if (project.hasProperty('vanillaGameTests')) {
+if (project.hasProperty('vanillaGameTests') || project.hasProperty('smithingGameTests')) {
     def prepareVanillaConfig = tasks.register('prepareVanillaConfig', Copy) {
         from "src/main/resources/${vanillaTestConfig}"
         rename { name -> name.replace('.vanilla.toml', '.toml') }
-        into 'runs/vanillaGameTests/config'
+        if (project.hasProperty('smithingGameTests')) {
+            filter { line -> line.startsWith('"Override armors/') ? 'RecipeMode = "SMITHING"' : line }
+            into 'runs/smithingGameTests/config'
+        } else {
+            into 'runs/vanillaGameTests/config'
+        }
     }
     tasks.matching { it.name == 'runGameTestServer' }.configureEach {
         dependsOn prepareVanillaConfig

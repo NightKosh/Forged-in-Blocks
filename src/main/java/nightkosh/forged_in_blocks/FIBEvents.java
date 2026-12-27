@@ -20,26 +20,31 @@ import static nightkosh.forged_in_blocks.ForgedInBlocks.LOGGER;
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
 @EventBusSubscriber(modid = ModInfo.ID)
-public class WLEvents {
+public class FIBEvents {
 
     @SubscribeEvent
     public static void onAddPackFindersEvent(AddPackFindersEvent event) {
-        if (FiBConfigs.OVERRIDE_RECIPES.get()) {
-            if (FiBConfigs.DEBUG_MODE.get()) {
-                LOGGER.info("AddPackFindersEvent triggered. Going to override recipes");
+        if (event.getPackType() == PackType.SERVER_DATA) {
+            switch (FiBConfigs.RECIPE_MODE.get()) {
+                case BLOCKS -> addRecipePack(event, "overrides", "Recipe Overrides");
+                case SMITHING -> addRecipePack(event, "smithing", "Smithing Upgrades");
+                case VANILLA -> {}
             }
-            event.addPackFinders(
-                    fromNamespaceAndPath(
-                            ModInfo.ID,
-                            "data/forged_in_blocks/datapacks/overrides"
-                    ),
-                    PackType.SERVER_DATA,
-                    Component.literal("Forged in Blocks: Recipe Overrides"),
-                    PackSource.BUILT_IN,
-                    true,
-                    Pack.Position.TOP
-            );
         }
+    }
+
+    private static void addRecipePack(AddPackFindersEvent event, String folder, String title) {
+        if (FiBConfigs.DEBUG_MODE.get()) {
+            LOGGER.info("Loading recipe pack {}", folder);
+        }
+        event.addPackFinders(
+                fromNamespaceAndPath(ModInfo.ID, "data/" + ModInfo.ID + "/datapacks/" + folder),
+                PackType.SERVER_DATA,
+                Component.literal("Forged in Blocks: " + title),
+                PackSource.BUILT_IN,
+                true,
+                Pack.Position.TOP
+        );
     }
 
     @SubscribeEvent
