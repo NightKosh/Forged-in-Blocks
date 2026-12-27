@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "minecraft:diamond_block",
+    "C": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "BCB"
+  ],
+  "result": {
+    "id": "forged_in_blocks:upgrade_diamond_v1"
+  }
+}

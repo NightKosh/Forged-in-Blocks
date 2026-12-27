@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "forged_in_blocks:upgrade_gold_v1",
+  "base": "minecraft:copper_axe",
+  "addition": "minecraft:gold_block",
+  "result": {
+    "id": "minecraft:golden_axe",
+    "components": {
+      "minecraft:damage": 0
+    }
+  }
+}

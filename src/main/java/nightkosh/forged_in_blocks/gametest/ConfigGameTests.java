@@ -54,7 +54,11 @@ final class ConfigGameTests {
         ResourceGameTests.checkSmithingPack(helper, smithing);
         helper.assertTrue(!helper.getLevel().getServer().getPackRepository().getSelectedIds()
                 .contains(ResourceGameTests.PACK), "Override pack still active");
-        CraftingGameTests.recipes().forEach(recipe -> recipe.checkVanilla(helper));
+        for (var recipe : CraftingGameTests.recipes()) {
+            if (!smithing) recipe.checkVanilla(helper);
+            else if (recipe.name().equals("shield")) recipe.checkBlocks(helper);
+            else recipe.checkSmithing(helper);
+        }
         helper.succeed();
     }
 

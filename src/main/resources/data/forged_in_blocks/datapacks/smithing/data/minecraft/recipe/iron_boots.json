@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "forged_in_blocks:upgrade_iron_v2",
+  "base": "minecraft:copper_boots",
+  "result": {
+    "id": "minecraft:iron_boots",
+    "components": {
+      "minecraft:damage": 0
+    }
+  }
+}

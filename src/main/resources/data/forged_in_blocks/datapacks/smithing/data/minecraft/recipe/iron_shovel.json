@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "minecraft:copper_shovel",
+  "addition": "minecraft:iron_block",
+  "result": {
+    "id": "minecraft:iron_shovel",
+    "components": {
+      "minecraft:damage": 0
+    }
+  }
+}

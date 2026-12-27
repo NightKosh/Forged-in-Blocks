@@ -8,6 +8,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SmithingRecipeInput;
+import nightkosh.forged_in_blocks.ModInfo;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -70,7 +72,63 @@ final class CraftingGameTests {
                     "Block recipe still active for " + name);
         }
 
+        void checkSmithing(GameTestHelper helper) {
+            var level = helper.getLevel();
+            var manager = level.recipeAccess();
+            for (var material : List.of(original, block)) {
+                helper.assertTrue(manager.getRecipeFor(RecipeType.CRAFTING, input(material), level).isEmpty(),
+                        "Direct crafting still works for " + name);
+            }
+
+            var parts = name.split("_", 2);
+            var metal = parts[0].equals("golden") ? "gold" : parts[0];
+            long cost = String.join("", pattern).chars().filter(c -> c == 'X').count();
+            var previous = switch (metal) {
+                case "copper" -> cost >= 4 ? "leather" : "stone";
+                case "diamond" -> "iron";
+                default -> "copper";
+            };
+            var base = new ItemStack(BuiltInRegistries.ITEM.getValue(
+                    Identifier.withDefaultNamespace(previous + "_" + parts[1])));
+            base.setDamageValue(10);
+            var template = ItemStack.EMPTY;
+            if (cost > 1) {
+                int tier = cost <= 3 ? 1 : cost <= 5 ? 2 : 3;
+                var center = switch (metal) {
+                    case "copper" -> Items.LEATHER;
+                    case "diamond" -> Items.IRON_INGOT;
+                    default -> Items.COPPER_INGOT;
+                };
+                var shape = switch (tier) {
+                    case 1 -> "XCX";
+                    case 2 -> " X XCX X ";
+                    default -> "XXXXCXX X";
+                };
+                var grid = CraftingInput.of(3, shape.length() / 3, shape.chars().mapToObj(c ->
+                        c == ' ' ? ItemStack.EMPTY : new ItemStack(c == 'X' ? block : center)).toList());
+                template = manager.getRecipeFor(RecipeType.CRAFTING, grid, level).orElseThrow().value().assemble(grid);
+                var expected = Identifier.fromNamespaceAndPath(ModInfo.ID, "upgrade_" + metal + "_v" + tier);
+                helper.assertTrue(template.getCount() == 1 && expected.equals(BuiltInRegistries.ITEM.getKey(template.getItem())),
+                        "Wrong template for " + name);
+            }
+            boolean extra = cost == 1 || cost == 3 || cost == 5 || cost == 8;
+            var input = new SmithingRecipeInput(template, base, extra ? new ItemStack(block) : ItemStack.EMPTY);
+            var match = manager.getRecipeFor(RecipeType.SMITHING, input, level);
+            helper.assertTrue(match.isPresent(), "Missing smithing recipe for " + name);
+            var result = match.orElseThrow().value().assemble(input);
+            helper.assertTrue(Identifier.withDefaultNamespace(name).equals(BuiltInRegistries.ITEM.getKey(result.getItem()))
+                    && !result.isDamaged(), "Wrong or damaged smithing result for " + name);
+            var wrong = new SmithingRecipeInput(template, base, extra ? ItemStack.EMPTY : new ItemStack(block));
+            helper.assertTrue(manager.getRecipeFor(RecipeType.SMITHING, wrong, level).isEmpty(),
+                    "Wrong additional block accepted for " + name);
+        }
+
         void test(GameTestHelper helper) {
+            checkBlocks(helper);
+            helper.succeed();
+        }
+
+        void checkBlocks(GameTestHelper helper) {
             var level = helper.getLevel();
             var manager = level.recipeAccess();
             var id = Identifier.withDefaultNamespace(name);
@@ -84,7 +142,6 @@ final class CraftingGameTests {
                     "Expected one " + id + ", got " + result);
             helper.assertTrue(manager.getRecipeFor(RecipeType.CRAFTING, input(original), level).isEmpty(),
                     "Original recipe still works for " + id);
-            helper.succeed();
         }
     }
 

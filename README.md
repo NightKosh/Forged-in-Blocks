@@ -10,13 +10,29 @@ Instead of crafting armor, weapons, and tools from ingots, their recipes now req
 
 Set `RecipeMode` in `config/forged_in_blocks.toml` and restart the game or server.
 
-* `BLOCKS` (default) enables the equipment recipes described below.
+* `BLOCKS` enables the block crafting recipes described below.
 * `VANILLA` leaves crafting recipes unchanged.
-* `SMITHING` currently adds only the preliminary copper and iron upgrade item recipes. Equipment still uses vanilla recipes.
+* `SMITHING` (default for new configs) replaces direct equipment crafting with smithing. The shield still requires an iron block.
 
 The old recipe toggle migrates automatically to `BLOCKS` when enabled and `VANILLA` when disabled. Anvil settings are independent.
 
-## What changes
+## Smithing
+
+Start with stone tools or leather armor. Upgrade to copper, then iron, then diamond. Gold is a separate upgrade from copper. Netherite upgrades remain unchanged.
+
+Craft templates with blocks of the target material around a core. Use leather for copper, a copper ingot for iron or gold, and an iron ingot for diamond. Place the old item in the middle slot of the smithing table. Upgrading restores full durability.
+
+| Equipment | Template | Additional block |
+|---|---|---|
+| Shovel, spear | None | Yes |
+| Hoe, sword | V1 (2 blocks) | No |
+| Pickaxe, axe | V1 | Yes |
+| Boots | V2 (4 blocks) | No |
+| Helmet | V2 | Yes |
+| Leggings | V3 (7 blocks) | No |
+| Chestplate | V3 | Yes |
+
+## Block crafting
 
 * Armor, tools, weapons, and shields made of copper, iron, gold, and diamond are now crafted from blocks instead of ingots.
 * Early-game progression is slowed in a natural, organic way.

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "forged_in_blocks:upgrade_diamond_v1",
+  "base": "minecraft:iron_hoe",
+  "result": {
+    "id": "minecraft:diamond_hoe",
+    "components": {
+      "minecraft:damage": 0
+    }
+  }
+}

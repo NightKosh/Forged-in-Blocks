@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "forged_in_blocks:upgrade_diamond_v1",
+  "base": "minecraft:iron_axe",
+  "addition": "minecraft:diamond_block",
+  "result": {
+    "id": "minecraft:diamond_axe",
+    "components": {
+      "minecraft:damage": 0
+    }
+  }
+}

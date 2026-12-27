@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "forged_in_blocks:upgrade_copper_v1",
+  "base": "minecraft:stone_axe",
+  "addition": "minecraft:copper_block",
+  "result": {
+    "id": "minecraft:copper_axe",
+    "components": {
+      "minecraft:damage": 0
+    }
+  }
+}

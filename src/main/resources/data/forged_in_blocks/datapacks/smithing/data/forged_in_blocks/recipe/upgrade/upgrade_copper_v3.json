@@ -2,16 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "L": "minecraft:leather",
-    "B": "minecraft:copper_block"
+    "B": "minecraft:copper_block",
+    "C": "minecraft:leather"
   },
   "pattern": [
     "BBB",
-    "BLB",
-    "BBB"
+    "BCB",
+    "B B"
   ],
   "result": {
-    "count": 1,
     "id": "forged_in_blocks:upgrade_copper_v3"
   }
 }

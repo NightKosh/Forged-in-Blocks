@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "forged_in_blocks:upgrade_gold_v1",
+  "base": "minecraft:copper_pickaxe",
+  "addition": "minecraft:gold_block",
+  "result": {
+    "id": "minecraft:golden_pickaxe",
+    "components": {
+      "minecraft:damage": 0
+    }
+  }
+}

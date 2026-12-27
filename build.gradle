@@ -189,4 +189,15 @@ if (project.hasProperty('vanillaGameTests') || project.hasProperty('smithingGame
     tasks.matching { it.name == 'runGameTestServer' }.configureEach {
         dependsOn prepareVanillaConfig
     }
+} else {
+    // The full crafting suite exercises BLOCKS even on a fresh checkout.
+    def blocksConfig = file("runs/gameTestServer/config/${mod_id}.toml")
+    tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+        doFirst {
+            if (!blocksConfig.exists()) {
+                blocksConfig.parentFile.mkdirs()
+                blocksConfig.text = '["Configs for Forged in Blocks Mod"]\nRecipeMode = "BLOCKS"\n'
+            }
+        }
+    }
 }

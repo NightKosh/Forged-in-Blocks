@@ -35,7 +35,7 @@ public class FiBConfigs {
         BUILDER.push(SECTION);
 
         // recipes
-        RECIPE_MODE = BUILDER.comment("SMITHING enables preliminary upgrade recipes only. ",
+        RECIPE_MODE = BUILDER.comment("SMITHING upgrades equipment at the smithing table. ",
                         "BLOCKS requires resource blocks for equipment. ",
                         "VANILLA leaves recipes unchanged. ",
                         "Restart the game or server after changing this setting.")

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": "minecraft:copper_spear",
+  "addition": "minecraft:iron_block",
+  "result": {
+    "id": "minecraft:iron_spear",
+    "components": {
+      "minecraft:damage": 0
+    }
+  }
+}
