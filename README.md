@@ -1,89 +1,103 @@
-# [Forged in Blocks](https://www.curseforge.com/minecraft/mc-mods/forged-in-blocks)  [![Curseforge](http://cf.way2muchnoise.eu/full_forged-in-blocks_downloads.svg)]() [![Curseforge](http://cf.way2muchnoise.eu/versions/For%20MC_forged-in-blocks_all.svg)]()
+# Forged in Blocks
 
-With this mod — copper, iron, golden and diamond equipment is forged from blocks, not ingots.
+[![CurseForge downloads](https://cf.way2muchnoise.eu/full_forged-in-blocks_downloads.svg)](https://www.curseforge.com/minecraft/mc-mods/forged-in-blocks)
+[![Minecraft versions](https://cf.way2muchnoise.eu/versions/For%20MC_forged-in-blocks_all.svg)](https://www.curseforge.com/minecraft/mc-mods/forged-in-blocks/files)
 
-Forged in Blocks is a datapack that rethinks early-game progression in Minecraft, making equipment crafting more deliberate and meaningful.
+Forged in Blocks is a NeoForge mod that rethinks early-game progression in Minecraft, making equipment crafting more deliberate and meaningful in cost o. Additionally, it lets you carry your favorite tools, weapons and armor from one material to the next. Craft upgrade templates from resource blocks, then use them at a smithing table. Each upgrade restores full durability and keeps enchantments, custom names, lore, armor trims and prior work penalties.
 
-Instead of crafting armor, weapons, and tools from ingots, their recipes now require metal blocks. Equipment is no longer an instant upgrade — it becomes the result of a significant investment of resources.
+## Choose a recipe mode
 
-## Recipe modes
+Edit `config/forged_in_blocks.toml` after the first launch, then restart the game or server.
 
-Set `RecipeMode` in `config/forged_in_blocks.toml` and restart the game or server.
+| `RecipeMode` | How you get equipment |
+| --- | --- |
+| `SMITHING` | **Default for new configs.** Upgrade existing equipment at a smithing table. |
+| `BLOCKS` | Use the familiar crafting grid patterns with resource blocks in place of ingots or diamonds. No previous equipment is needed. |
+| `VANILLA` | Keep Minecraft's original recipes. |
 
-* `BLOCKS` enables the block crafting recipes described below.
-* `VANILLA` leaves crafting recipes unchanged.
-* `SMITHING` (default for new configs) replaces direct equipment crafting with smithing. The shield still requires an iron block.
-
-The old recipe toggle migrates automatically to `BLOCKS` when enabled and `VANILLA` when disabled. Anvil settings are independent.
+Both `SMITHING` and `BLOCKS` require an iron block to craft a shield. The 15 upgrade items remain visible in the creative inventory in every mode. Their recipes are available only in `SMITHING`.
 
 ## Smithing
 
-Start with stone tools or leather armor. Upgrade to copper, then iron, then diamond. Gold is a separate upgrade from copper. Netherite upgrades remain unchanged.
+### Upgrade paths
 
-Craft templates with blocks of the target material around a core. Use leather for copper, a copper ingot for iron or gold, and an iron ingot for diamond. Place the old item in the middle slot of the smithing table. Upgrading restores full durability.
+- **Tools and weapons** follow stone → copper → iron → diamond.
+- **Armor** follows leather → copper → iron → diamond. You can also go from leather through chainmail to iron.
+- **Gold** branches off from copper for both tools and armor.
+- **Netherite** uses the vanilla upgrade recipe.
 
-| Equipment | Template | Additional block |
-|---|---|---|
-| Shovel, spear | None | Yes |
-| Hoe, sword | V1 (2 blocks) | No |
-| Pickaxe, axe | V1 | Yes |
-| Boots | V2 (4 blocks) | No |
-| Helmet | V2 | Yes |
-| Leggings | V3 (7 blocks) | No |
-| Chestplate | V3 | Yes |
+### Templates and costs
 
-## Block crafting
+Use blocks of the **target** material. The center item is leather for copper, a copper ingot for iron or gold, and an iron ingot for diamond. Collect ingredients to unlock recipes in the recipe book.
 
-* Armor, tools, weapons, and shields made of copper, iron, gold, and diamond are now crafted from blocks instead of ingots.
-* Early-game progression is slowed in a natural, organic way.
-* Leather armor and alternative early equipment remain useful for longer.
-* Anvils and item repair gain real importance.
-* The Mending enchantment becomes far more valuable.
+In the crafting grids below, `B` is a resource block, `C` is the center item and `.` is an empty slot.
 
-## Design philosophy
+```text
+V1          V2          V3
+. . .       . B .       B B B
+B C B       B C B       B C B
+. . .       . B .       B . B
+```
 
-Forged in Blocks is not about making the game harder for the sake of difficulty.
-Its goal is to restore weight and meaning to player decisions:
+At the smithing table, always put the old item in the middle. The total includes the blocks used to craft the template. Chainmail uses the separate recipes below.
 
-* Good equipment should be forged, not assembled from a handful of ingots.
+| Equipment | Left slot | Right slot | Total blocks |
+| --- | --- | --- | ---: |
+| Shovel, spear | Empty | 1 block | 1 |
+| Hoe, sword | V1 | Empty | 2 |
+| Pickaxe, axe | V1 | 1 block | 3 |
+| Boots | V2 | Empty | 4 |
+| Helmet | V2 | 1 block | 5 |
+| Leggings | V3 | Empty | 7 |
+| Chestplate | V3 | 1 block | 8 |
 
-The mod fits perfectly into vanilla-plus modpacks, hardcore survival worlds, and any setup where resource management and thoughtful progression matter.
+### Chainmail
+
+Chainmail Upgrade V1 is a fragment. Craft it with leather in the center, four iron ingots in the corners and four iron chains along the edges. Use fragments to craft the two templates.
+
+- **V2** requires leather in the center, fragments above, left and right, and an iron ingot below.
+- **V3** requires leather in the center and six fragments filling the top row, both sides and the bottom center.
+
+For each step, put the matching armor piece in the middle slot. The table shows the left and right slots in order.
+
+| Armor | Leather → Chainmail | Chainmail → Iron |
+| --- | --- | --- |
+| Boots | Chainmail V2 + empty | Iron V1 + empty |
+| Helmet | Chainmail V2 + Chainmail V1 | Iron V1 + iron block |
+| Leggings | Chainmail V3 + empty | Iron V1 + empty |
+| Chestplate | Chainmail V3 + Chainmail V1 | Iron V1 + iron block |
+
+## Anvil repairs
+
+Anvil settings are independent of the recipe mode. By default, one valid repair material and one experience level fully repair a damaged item. Combining two items or applying an enchanted book uses the usual cost calculation.
+
+```toml
+["Configs for Forged in Blocks Mod"]
+RecipeMode = "SMITHING"
+"Anvil repair price is constant" = true
+"Anvil repair price" = 1
+"Anvil repair material price" = 1
+"Remove experience limits" = true
+"Unbreakable Anvil" = true
+```
+
+The fixed price accepts **1–32,767 levels** and **1–64 material items**. The materials must fit in one slot. Keep `Remove experience limits` enabled for costs of 40 levels or more in survival.
+
+To restore vanilla anvil behavior, set all three anvil switches to `false`. Selecting `VANILLA` alone only changes recipes.
 
 ## Compatibility
 
-* Does not add new items.
-* Works by overriding vanilla crafting recipes.
-* May conflict with other datapacks or mods that modify the same recipes (priority is determined by load order).
+The mod uses built-in data packs. Other mods or data packs that replace the same recipes may conflict, depending on load order.
 
-## Requirements
-1. [NeoForge](https://neoforged.net/) (check "build.gradle" file to know required NeoForge version)
-2. [Jdk 25.0.1](https://jdk.java.net/archive/) (do not forget to enable its support in your IDE)
-3. [Gradle 9.2.1](https://gradle.org/releases/)
+## Building and testing
 
-## Get started
-1. Clone mod repository
-2. Download NeoForge
-3. Download MDK from NeoForge
-4. Import mod to your ide as "new Gradle project"
+| Task | Command |
+| --- | --- |
+| Build the mod | `./gradlew build` |
+| Start the development client | `./gradlew runClient` |
+| Start the development server | `./gradlew runServer` |
+| Test block crafting | `./gradlew runGameTestServer` |
+| Test smithing | `./gradlew runGameTestServer -PsmithingGameTests` |
+| Test vanilla recipes and anvil behavior | `./gradlew runGameTestServer -PvanillaGameTests` |
 
-## Gradle commands
-1. Running client
-    ```
-        gradlew runClient
-    ```
-2. Running Server
-    ```
-        gradlew runServer
-    ```
-3. Build mod as .jar file
-    ```
-        gradlew build
-    ```
-4. Run tests
-    ```
-        gradlew runGameTestServer
-    ```
-   with vanillaGameTests
-    ```
-        gradlew runGameTestServer -PvanillaGameTests
-    ```
+Each test run creates its own configuration under `runs/`. The unflagged test command runs the `BLOCKS` suite even though new game configs default to `SMITHING`.
