@@ -75,6 +75,7 @@ public class FiBConfigs {
         }
     }
 
+    //TODO remove after a few updates
     public static boolean migrateRecipeMode(Config config) {
         var legacy = SECTION + ".Override armors/weapons/tools crafting recipes";
         var mode = SECTION + ".RecipeMode";
