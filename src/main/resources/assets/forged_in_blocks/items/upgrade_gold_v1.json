@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "forged_in_blocks:item/upgrade_gold"
+    "model": "forged_in_blocks:item/upgrade_gold_v1"
   }
 }

@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:item/netherite_upgrade_smithing_template",
+	"textures": {
+		"layer0": "forged_in_blocks:item/upgrade_chainmail_v3"
+	}
+}
