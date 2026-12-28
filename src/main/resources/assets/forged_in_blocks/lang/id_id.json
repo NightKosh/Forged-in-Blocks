@@ -1,0 +1,23 @@
+{
+  "tab.forged_in_blocks": "Peningkatan Peralatan",
+
+  "item.forged_in_blocks.upgrade_copper_v1": "Peningkatan Tembaga I",
+  "item.forged_in_blocks.upgrade_copper_v2": "Peningkatan Tembaga II",
+  "item.forged_in_blocks.upgrade_copper_v3": "Peningkatan Tembaga III",
+
+  "item.forged_in_blocks.upgrade_chainmail_v1": "Peningkatan Rantai I",
+  "item.forged_in_blocks.upgrade_chainmail_v2": "Peningkatan Rantai II",
+  "item.forged_in_blocks.upgrade_chainmail_v3": "Peningkatan Rantai III",
+
+  "item.forged_in_blocks.upgrade_iron_v1": "Peningkatan Besi I",
+  "item.forged_in_blocks.upgrade_iron_v2": "Peningkatan Besi II",
+  "item.forged_in_blocks.upgrade_iron_v3": "Peningkatan Besi III",
+
+  "item.forged_in_blocks.upgrade_gold_v1": "Peningkatan Emas I",
+  "item.forged_in_blocks.upgrade_gold_v2": "Peningkatan Emas II",
+  "item.forged_in_blocks.upgrade_gold_v3": "Peningkatan Emas III",
+
+  "item.forged_in_blocks.upgrade_diamond_v1": "Peningkatan Berlian I",
+  "item.forged_in_blocks.upgrade_diamond_v2": "Peningkatan Berlian II",
+  "item.forged_in_blocks.upgrade_diamond_v3": "Peningkatan Berlian III"
+}

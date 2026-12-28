@@ -1,0 +1,23 @@
+{
+  "tab.forged_in_blocks": "Mejoras de herrería",
+
+  "item.forged_in_blocks.upgrade_copper_v1": "Mejora de cobre I",
+  "item.forged_in_blocks.upgrade_copper_v2": "Mejora de cobre II",
+  "item.forged_in_blocks.upgrade_copper_v3": "Mejora de cobre III",
+
+  "item.forged_in_blocks.upgrade_chainmail_v1": "Mejora de cota de malla I",
+  "item.forged_in_blocks.upgrade_chainmail_v2": "Mejora de cota de malla II",
+  "item.forged_in_blocks.upgrade_chainmail_v3": "Mejora de cota de malla III",
+
+  "item.forged_in_blocks.upgrade_iron_v1": "Mejora de hierro I",
+  "item.forged_in_blocks.upgrade_iron_v2": "Mejora de hierro II",
+  "item.forged_in_blocks.upgrade_iron_v3": "Mejora de hierro III",
+
+  "item.forged_in_blocks.upgrade_gold_v1": "Mejora de oro I",
+  "item.forged_in_blocks.upgrade_gold_v2": "Mejora de oro II",
+  "item.forged_in_blocks.upgrade_gold_v3": "Mejora de oro III",
+
+  "item.forged_in_blocks.upgrade_diamond_v1": "Mejora de diamante I",
+  "item.forged_in_blocks.upgrade_diamond_v2": "Mejora de diamante II",
+  "item.forged_in_blocks.upgrade_diamond_v3": "Mejora de diamante III"
+}

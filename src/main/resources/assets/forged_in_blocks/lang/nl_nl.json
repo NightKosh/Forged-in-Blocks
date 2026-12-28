@@ -1,0 +1,23 @@
+{
+  "tab.forged_in_blocks": "Smeedupgrades",
+
+  "item.forged_in_blocks.upgrade_copper_v1": "Koperupgrade I",
+  "item.forged_in_blocks.upgrade_copper_v2": "Koperupgrade II",
+  "item.forged_in_blocks.upgrade_copper_v3": "Koperupgrade III",
+
+  "item.forged_in_blocks.upgrade_chainmail_v1": "Maliënupgrade I",
+  "item.forged_in_blocks.upgrade_chainmail_v2": "Maliënupgrade II",
+  "item.forged_in_blocks.upgrade_chainmail_v3": "Maliënupgrade III",
+
+  "item.forged_in_blocks.upgrade_iron_v1": "IJzerupgrade I",
+  "item.forged_in_blocks.upgrade_iron_v2": "IJzerupgrade II",
+  "item.forged_in_blocks.upgrade_iron_v3": "IJzerupgrade III",
+
+  "item.forged_in_blocks.upgrade_gold_v1": "Goudupgrade I",
+  "item.forged_in_blocks.upgrade_gold_v2": "Goudupgrade II",
+  "item.forged_in_blocks.upgrade_gold_v3": "Goudupgrade III",
+
+  "item.forged_in_blocks.upgrade_diamond_v1": "Diamantupgrade I",
+  "item.forged_in_blocks.upgrade_diamond_v2": "Diamantupgrade II",
+  "item.forged_in_blocks.upgrade_diamond_v3": "Diamantupgrade III"
+}

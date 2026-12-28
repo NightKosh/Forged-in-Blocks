@@ -1,0 +1,23 @@
+{
+  "tab.forged_in_blocks": "鍛造升級",
+
+  "item.forged_in_blocks.upgrade_copper_v1": "銅升級 I",
+  "item.forged_in_blocks.upgrade_copper_v2": "銅升級 II",
+  "item.forged_in_blocks.upgrade_copper_v3": "銅升級 III",
+
+  "item.forged_in_blocks.upgrade_chainmail_v1": "鎖鏈升級 I",
+  "item.forged_in_blocks.upgrade_chainmail_v2": "鎖鏈升級 II",
+  "item.forged_in_blocks.upgrade_chainmail_v3": "鎖鏈升級 III",
+
+  "item.forged_in_blocks.upgrade_iron_v1": "鐵升級 I",
+  "item.forged_in_blocks.upgrade_iron_v2": "鐵升級 II",
+  "item.forged_in_blocks.upgrade_iron_v3": "鐵升級 III",
+
+  "item.forged_in_blocks.upgrade_gold_v1": "金升級 I",
+  "item.forged_in_blocks.upgrade_gold_v2": "金升級 II",
+  "item.forged_in_blocks.upgrade_gold_v3": "金升級 III",
+
+  "item.forged_in_blocks.upgrade_diamond_v1": "鑽石升級 I",
+  "item.forged_in_blocks.upgrade_diamond_v2": "鑽石升級 II",
+  "item.forged_in_blocks.upgrade_diamond_v3": "鑽石升級 III"
+}

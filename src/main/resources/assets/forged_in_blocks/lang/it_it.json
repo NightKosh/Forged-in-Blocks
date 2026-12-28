@@ -1,0 +1,23 @@
+{
+  "tab.forged_in_blocks": "Miglioramenti da fabbro",
+
+  "item.forged_in_blocks.upgrade_copper_v1": "Miglioramento di rame I",
+  "item.forged_in_blocks.upgrade_copper_v2": "Miglioramento di rame II",
+  "item.forged_in_blocks.upgrade_copper_v3": "Miglioramento di rame III",
+
+  "item.forged_in_blocks.upgrade_chainmail_v1": "Miglioramento in maglia I",
+  "item.forged_in_blocks.upgrade_chainmail_v2": "Miglioramento in maglia II",
+  "item.forged_in_blocks.upgrade_chainmail_v3": "Miglioramento in maglia III",
+
+  "item.forged_in_blocks.upgrade_iron_v1": "Miglioramento di ferro I",
+  "item.forged_in_blocks.upgrade_iron_v2": "Miglioramento di ferro II",
+  "item.forged_in_blocks.upgrade_iron_v3": "Miglioramento di ferro III",
+
+  "item.forged_in_blocks.upgrade_gold_v1": "Miglioramento d'oro I",
+  "item.forged_in_blocks.upgrade_gold_v2": "Miglioramento d'oro II",
+  "item.forged_in_blocks.upgrade_gold_v3": "Miglioramento d'oro III",
+
+  "item.forged_in_blocks.upgrade_diamond_v1": "Miglioramento di diamante I",
+  "item.forged_in_blocks.upgrade_diamond_v2": "Miglioramento di diamante II",
+  "item.forged_in_blocks.upgrade_diamond_v3": "Miglioramento di diamante III"
+}

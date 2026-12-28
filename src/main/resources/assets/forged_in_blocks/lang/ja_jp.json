@@ -1,0 +1,23 @@
+{
+  "tab.forged_in_blocks": "鍛冶強化",
+
+  "item.forged_in_blocks.upgrade_copper_v1": "銅強化 I",
+  "item.forged_in_blocks.upgrade_copper_v2": "銅強化 II",
+  "item.forged_in_blocks.upgrade_copper_v3": "銅強化 III",
+
+  "item.forged_in_blocks.upgrade_chainmail_v1": "チェーン強化 I",
+  "item.forged_in_blocks.upgrade_chainmail_v2": "チェーン強化 II",
+  "item.forged_in_blocks.upgrade_chainmail_v3": "チェーン強化 III",
+
+  "item.forged_in_blocks.upgrade_iron_v1": "鉄強化 I",
+  "item.forged_in_blocks.upgrade_iron_v2": "鉄強化 II",
+  "item.forged_in_blocks.upgrade_iron_v3": "鉄強化 III",
+
+  "item.forged_in_blocks.upgrade_gold_v1": "金強化 I",
+  "item.forged_in_blocks.upgrade_gold_v2": "金強化 II",
+  "item.forged_in_blocks.upgrade_gold_v3": "金強化 III",
+
+  "item.forged_in_blocks.upgrade_diamond_v1": "ダイヤモンド強化 I",
+  "item.forged_in_blocks.upgrade_diamond_v2": "ダイヤモンド強化 II",
+  "item.forged_in_blocks.upgrade_diamond_v3": "ダイヤモンド強化 III"
+}

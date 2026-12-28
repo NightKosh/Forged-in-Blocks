@@ -1,0 +1,23 @@
+{
+  "tab.forged_in_blocks": "Ковальські покращення",
+
+  "item.forged_in_blocks.upgrade_copper_v1": "Мідне покращення I",
+  "item.forged_in_blocks.upgrade_copper_v2": "Мідне покращення II",
+  "item.forged_in_blocks.upgrade_copper_v3": "Мідне покращення III",
+
+  "item.forged_in_blocks.upgrade_chainmail_v1": "Кольчужне покращення I",
+  "item.forged_in_blocks.upgrade_chainmail_v2": "Кольчужне покращення II",
+  "item.forged_in_blocks.upgrade_chainmail_v3": "Кольчужне покращення III",
+
+  "item.forged_in_blocks.upgrade_iron_v1": "Залізне покращення I",
+  "item.forged_in_blocks.upgrade_iron_v2": "Залізне покращення II",
+  "item.forged_in_blocks.upgrade_iron_v3": "Залізне покращення III",
+
+  "item.forged_in_blocks.upgrade_gold_v1": "Золоте покращення I",
+  "item.forged_in_blocks.upgrade_gold_v2": "Золоте покращення II",
+  "item.forged_in_blocks.upgrade_gold_v3": "Золоте покращення III",
+
+  "item.forged_in_blocks.upgrade_diamond_v1": "Алмазне покращення I",
+  "item.forged_in_blocks.upgrade_diamond_v2": "Алмазне покращення II",
+  "item.forged_in_blocks.upgrade_diamond_v3": "Алмазне покращення III"
+}

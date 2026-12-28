@@ -1,0 +1,23 @@
+{
+  "tab.forged_in_blocks": "Améliorations de forge",
+
+  "item.forged_in_blocks.upgrade_copper_v1": "Amélioration en cuivre I",
+  "item.forged_in_blocks.upgrade_copper_v2": "Amélioration en cuivre II",
+  "item.forged_in_blocks.upgrade_copper_v3": "Amélioration en cuivre III",
+
+  "item.forged_in_blocks.upgrade_chainmail_v1": "Amélioration en mailles I",
+  "item.forged_in_blocks.upgrade_chainmail_v2": "Amélioration en mailles II",
+  "item.forged_in_blocks.upgrade_chainmail_v3": "Amélioration en mailles III",
+
+  "item.forged_in_blocks.upgrade_iron_v1": "Amélioration en fer I",
+  "item.forged_in_blocks.upgrade_iron_v2": "Amélioration en fer II",
+  "item.forged_in_blocks.upgrade_iron_v3": "Amélioration en fer III",
+
+  "item.forged_in_blocks.upgrade_gold_v1": "Amélioration en or I",
+  "item.forged_in_blocks.upgrade_gold_v2": "Amélioration en or II",
+  "item.forged_in_blocks.upgrade_gold_v3": "Amélioration en or III",
+
+  "item.forged_in_blocks.upgrade_diamond_v1": "Amélioration en diamant I",
+  "item.forged_in_blocks.upgrade_diamond_v2": "Amélioration en diamant II",
+  "item.forged_in_blocks.upgrade_diamond_v3": "Amélioration en diamant III"
+}

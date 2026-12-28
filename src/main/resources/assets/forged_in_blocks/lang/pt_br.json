@@ -1,0 +1,23 @@
+{
+  "tab.forged_in_blocks": "Melhorias de Ferraria",
+
+  "item.forged_in_blocks.upgrade_copper_v1": "Melhoria de Cobre I",
+  "item.forged_in_blocks.upgrade_copper_v2": "Melhoria de Cobre II",
+  "item.forged_in_blocks.upgrade_copper_v3": "Melhoria de Cobre III",
+
+  "item.forged_in_blocks.upgrade_chainmail_v1": "Melhoria de Cota de Malha I",
+  "item.forged_in_blocks.upgrade_chainmail_v2": "Melhoria de Cota de Malha II",
+  "item.forged_in_blocks.upgrade_chainmail_v3": "Melhoria de Cota de Malha III",
+
+  "item.forged_in_blocks.upgrade_iron_v1": "Melhoria de Ferro I",
+  "item.forged_in_blocks.upgrade_iron_v2": "Melhoria de Ferro II",
+  "item.forged_in_blocks.upgrade_iron_v3": "Melhoria de Ferro III",
+
+  "item.forged_in_blocks.upgrade_gold_v1": "Melhoria de Ouro I",
+  "item.forged_in_blocks.upgrade_gold_v2": "Melhoria de Ouro II",
+  "item.forged_in_blocks.upgrade_gold_v3": "Melhoria de Ouro III",
+
+  "item.forged_in_blocks.upgrade_diamond_v1": "Melhoria de Diamante I",
+  "item.forged_in_blocks.upgrade_diamond_v2": "Melhoria de Diamante II",
+  "item.forged_in_blocks.upgrade_diamond_v3": "Melhoria de Diamante III"
+}

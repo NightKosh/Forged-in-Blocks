@@ -1,0 +1,23 @@
+{
+  "tab.forged_in_blocks": "Ulepszenia kowalskie",
+
+  "item.forged_in_blocks.upgrade_copper_v1": "Miedziane ulepszenie I",
+  "item.forged_in_blocks.upgrade_copper_v2": "Miedziane ulepszenie II",
+  "item.forged_in_blocks.upgrade_copper_v3": "Miedziane ulepszenie III",
+
+  "item.forged_in_blocks.upgrade_chainmail_v1": "Kolcze ulepszenie I",
+  "item.forged_in_blocks.upgrade_chainmail_v2": "Kolcze ulepszenie II",
+  "item.forged_in_blocks.upgrade_chainmail_v3": "Kolcze ulepszenie III",
+
+  "item.forged_in_blocks.upgrade_iron_v1": "Żelazne ulepszenie I",
+  "item.forged_in_blocks.upgrade_iron_v2": "Żelazne ulepszenie II",
+  "item.forged_in_blocks.upgrade_iron_v3": "Żelazne ulepszenie III",
+
+  "item.forged_in_blocks.upgrade_gold_v1": "Złote ulepszenie I",
+  "item.forged_in_blocks.upgrade_gold_v2": "Złote ulepszenie II",
+  "item.forged_in_blocks.upgrade_gold_v3": "Złote ulepszenie III",
+
+  "item.forged_in_blocks.upgrade_diamond_v1": "Diamentowe ulepszenie I",
+  "item.forged_in_blocks.upgrade_diamond_v2": "Diamentowe ulepszenie II",
+  "item.forged_in_blocks.upgrade_diamond_v3": "Diamentowe ulepszenie III"
+}

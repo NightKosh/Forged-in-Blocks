@@ -1,0 +1,23 @@
+{
+  "tab.forged_in_blocks": "Kovářská vylepšení",
+
+  "item.forged_in_blocks.upgrade_copper_v1": "Měděné vylepšení I",
+  "item.forged_in_blocks.upgrade_copper_v2": "Měděné vylepšení II",
+  "item.forged_in_blocks.upgrade_copper_v3": "Měděné vylepšení III",
+
+  "item.forged_in_blocks.upgrade_chainmail_v1": "Kroužkové vylepšení I",
+  "item.forged_in_blocks.upgrade_chainmail_v2": "Kroužkové vylepšení II",
+  "item.forged_in_blocks.upgrade_chainmail_v3": "Kroužkové vylepšení III",
+
+  "item.forged_in_blocks.upgrade_iron_v1": "Železné vylepšení I",
+  "item.forged_in_blocks.upgrade_iron_v2": "Železné vylepšení II",
+  "item.forged_in_blocks.upgrade_iron_v3": "Železné vylepšení III",
+
+  "item.forged_in_blocks.upgrade_gold_v1": "Zlaté vylepšení I",
+  "item.forged_in_blocks.upgrade_gold_v2": "Zlaté vylepšení II",
+  "item.forged_in_blocks.upgrade_gold_v3": "Zlaté vylepšení III",
+
+  "item.forged_in_blocks.upgrade_diamond_v1": "Diamantové vylepšení I",
+  "item.forged_in_blocks.upgrade_diamond_v2": "Diamantové vylepšení II",
+  "item.forged_in_blocks.upgrade_diamond_v3": "Diamantové vylepšení III"
+}

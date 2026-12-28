@@ -1,0 +1,23 @@
+{
+  "tab.forged_in_blocks": "Schmiedeaufwertungen",
+
+  "item.forged_in_blocks.upgrade_copper_v1": "Kupferaufwertung I",
+  "item.forged_in_blocks.upgrade_copper_v2": "Kupferaufwertung II",
+  "item.forged_in_blocks.upgrade_copper_v3": "Kupferaufwertung III",
+
+  "item.forged_in_blocks.upgrade_chainmail_v1": "Kettenrüstungsaufwertung I",
+  "item.forged_in_blocks.upgrade_chainmail_v2": "Kettenrüstungsaufwertung II",
+  "item.forged_in_blocks.upgrade_chainmail_v3": "Kettenrüstungsaufwertung III",
+
+  "item.forged_in_blocks.upgrade_iron_v1": "Eisenaufwertung I",
+  "item.forged_in_blocks.upgrade_iron_v2": "Eisenaufwertung II",
+  "item.forged_in_blocks.upgrade_iron_v3": "Eisenaufwertung III",
+
+  "item.forged_in_blocks.upgrade_gold_v1": "Goldaufwertung I",
+  "item.forged_in_blocks.upgrade_gold_v2": "Goldaufwertung II",
+  "item.forged_in_blocks.upgrade_gold_v3": "Goldaufwertung III",
+
+  "item.forged_in_blocks.upgrade_diamond_v1": "Diamantaufwertung I",
+  "item.forged_in_blocks.upgrade_diamond_v2": "Diamantaufwertung II",
+  "item.forged_in_blocks.upgrade_diamond_v3": "Diamantaufwertung III"
+}

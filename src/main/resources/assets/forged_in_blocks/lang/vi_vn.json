@@ -1,0 +1,23 @@
+{
+  "tab.forged_in_blocks": "Nâng cấp trang bị",
+
+  "item.forged_in_blocks.upgrade_copper_v1": "Nâng cấp đồng I",
+  "item.forged_in_blocks.upgrade_copper_v2": "Nâng cấp đồng II",
+  "item.forged_in_blocks.upgrade_copper_v3": "Nâng cấp đồng III",
+
+  "item.forged_in_blocks.upgrade_chainmail_v1": "Nâng cấp giáp xích I",
+  "item.forged_in_blocks.upgrade_chainmail_v2": "Nâng cấp giáp xích II",
+  "item.forged_in_blocks.upgrade_chainmail_v3": "Nâng cấp giáp xích III",
+
+  "item.forged_in_blocks.upgrade_iron_v1": "Nâng cấp sắt I",
+  "item.forged_in_blocks.upgrade_iron_v2": "Nâng cấp sắt II",
+  "item.forged_in_blocks.upgrade_iron_v3": "Nâng cấp sắt III",
+
+  "item.forged_in_blocks.upgrade_gold_v1": "Nâng cấp vàng I",
+  "item.forged_in_blocks.upgrade_gold_v2": "Nâng cấp vàng II",
+  "item.forged_in_blocks.upgrade_gold_v3": "Nâng cấp vàng III",
+
+  "item.forged_in_blocks.upgrade_diamond_v1": "Nâng cấp kim cương I",
+  "item.forged_in_blocks.upgrade_diamond_v2": "Nâng cấp kim cương II",
+  "item.forged_in_blocks.upgrade_diamond_v3": "Nâng cấp kim cương III"
+}

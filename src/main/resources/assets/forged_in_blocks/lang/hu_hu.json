@@ -1,0 +1,23 @@
+{
+  "tab.forged_in_blocks": "Kovácsműhelyi fejlesztések",
+
+  "item.forged_in_blocks.upgrade_copper_v1": "Rézfejlesztés I",
+  "item.forged_in_blocks.upgrade_copper_v2": "Rézfejlesztés II",
+  "item.forged_in_blocks.upgrade_copper_v3": "Rézfejlesztés III",
+
+  "item.forged_in_blocks.upgrade_chainmail_v1": "Láncpáncél-fejlesztés I",
+  "item.forged_in_blocks.upgrade_chainmail_v2": "Láncpáncél-fejlesztés II",
+  "item.forged_in_blocks.upgrade_chainmail_v3": "Láncpáncél-fejlesztés III",
+
+  "item.forged_in_blocks.upgrade_iron_v1": "Vasfejlesztés I",
+  "item.forged_in_blocks.upgrade_iron_v2": "Vasfejlesztés II",
+  "item.forged_in_blocks.upgrade_iron_v3": "Vasfejlesztés III",
+
+  "item.forged_in_blocks.upgrade_gold_v1": "Aranyfejlesztés I",
+  "item.forged_in_blocks.upgrade_gold_v2": "Aranyfejlesztés II",
+  "item.forged_in_blocks.upgrade_gold_v3": "Aranyfejlesztés III",
+
+  "item.forged_in_blocks.upgrade_diamond_v1": "Gyémántfejlesztés I",
+  "item.forged_in_blocks.upgrade_diamond_v2": "Gyémántfejlesztés II",
+  "item.forged_in_blocks.upgrade_diamond_v3": "Gyémántfejlesztés III"
+}

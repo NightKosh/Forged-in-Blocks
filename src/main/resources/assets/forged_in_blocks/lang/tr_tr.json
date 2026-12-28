@@ -1,0 +1,23 @@
+{
+  "tab.forged_in_blocks": "Demircilik Yükseltmeleri",
+
+  "item.forged_in_blocks.upgrade_copper_v1": "Bakır Yükseltmesi I",
+  "item.forged_in_blocks.upgrade_copper_v2": "Bakır Yükseltmesi II",
+  "item.forged_in_blocks.upgrade_copper_v3": "Bakır Yükseltmesi III",
+
+  "item.forged_in_blocks.upgrade_chainmail_v1": "Zincir Yükseltmesi I",
+  "item.forged_in_blocks.upgrade_chainmail_v2": "Zincir Yükseltmesi II",
+  "item.forged_in_blocks.upgrade_chainmail_v3": "Zincir Yükseltmesi III",
+
+  "item.forged_in_blocks.upgrade_iron_v1": "Demir Yükseltmesi I",
+  "item.forged_in_blocks.upgrade_iron_v2": "Demir Yükseltmesi II",
+  "item.forged_in_blocks.upgrade_iron_v3": "Demir Yükseltmesi III",
+
+  "item.forged_in_blocks.upgrade_gold_v1": "Altın Yükseltmesi I",
+  "item.forged_in_blocks.upgrade_gold_v2": "Altın Yükseltmesi II",
+  "item.forged_in_blocks.upgrade_gold_v3": "Altın Yükseltmesi III",
+
+  "item.forged_in_blocks.upgrade_diamond_v1": "Elmas Yükseltmesi I",
+  "item.forged_in_blocks.upgrade_diamond_v2": "Elmas Yükseltmesi II",
+  "item.forged_in_blocks.upgrade_diamond_v3": "Elmas Yükseltmesi III"
+}

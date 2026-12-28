@@ -1,23 +1,23 @@
 {
-  "tab.forged_in_blocks": "Forged in Blocks",
+  "tab.forged_in_blocks": "Кузнечные улучшения",
 
-  "item.forged_in_blocks.upgrade_copper_v1": "Copper Upgrade V1",
-  "item.forged_in_blocks.upgrade_copper_v2": "Copper Upgrade V2",
-  "item.forged_in_blocks.upgrade_copper_v3": "Copper Upgrade V3",
+  "item.forged_in_blocks.upgrade_copper_v1": "Медное улучшение I",
+  "item.forged_in_blocks.upgrade_copper_v2": "Медное улучшение II",
+  "item.forged_in_blocks.upgrade_copper_v3": "Медное улучшение III",
 
-  "item.forged_in_blocks.upgrade_chainmail_v1": "Сhainmail Upgrade V1",
-  "item.forged_in_blocks.upgrade_chainmail_v2": "Сhainmail Upgrade V2",
-  "item.forged_in_blocks.upgrade_chainmail_v3": "Сhainmail Upgrade V3",
+  "item.forged_in_blocks.upgrade_chainmail_v1": "Кольчужное улучшение I",
+  "item.forged_in_blocks.upgrade_chainmail_v2": "Кольчужное улучшение II",
+  "item.forged_in_blocks.upgrade_chainmail_v3": "Кольчужное улучшение III",
 
-  "item.forged_in_blocks.upgrade_iron_v1": "Iron Upgrade V1",
-  "item.forged_in_blocks.upgrade_iron_v2": "Iron Upgrade V2",
-  "item.forged_in_blocks.upgrade_iron_v3": "Iron Upgrade V3",
+  "item.forged_in_blocks.upgrade_iron_v1": "Железное улучшение I",
+  "item.forged_in_blocks.upgrade_iron_v2": "Железное улучшение II",
+  "item.forged_in_blocks.upgrade_iron_v3": "Железное улучшение III",
 
-  "item.forged_in_blocks.upgrade_gold_v1": "Golden Upgrade V1",
-  "item.forged_in_blocks.upgrade_gold_v2": "Golden Upgrade V2",
-  "item.forged_in_blocks.upgrade_gold_v3": "Golden Upgrade V3",
+  "item.forged_in_blocks.upgrade_gold_v1": "Золотое улучшение I",
+  "item.forged_in_blocks.upgrade_gold_v2": "Золотое улучшение II",
+  "item.forged_in_blocks.upgrade_gold_v3": "Золотое улучшение III",
 
-  "item.forged_in_blocks.upgrade_diamond_v1": "Diamond Upgrade V1",
-  "item.forged_in_blocks.upgrade_diamond_v2": "Diamond Upgrade V2",
-  "item.forged_in_blocks.upgrade_diamond_v3": "Diamond Upgrade V3"
+  "item.forged_in_blocks.upgrade_diamond_v1": "Алмазное улучшение I",
+  "item.forged_in_blocks.upgrade_diamond_v2": "Алмазное улучшение II",
+  "item.forged_in_blocks.upgrade_diamond_v3": "Алмазное улучшение III"
 }

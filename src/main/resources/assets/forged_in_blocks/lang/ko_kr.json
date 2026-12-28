@@ -1,0 +1,23 @@
+{
+  "tab.forged_in_blocks": "대장장이 작업대 강화",
+
+  "item.forged_in_blocks.upgrade_copper_v1": "구리 강화 I",
+  "item.forged_in_blocks.upgrade_copper_v2": "구리 강화 II",
+  "item.forged_in_blocks.upgrade_copper_v3": "구리 강화 III",
+
+  "item.forged_in_blocks.upgrade_chainmail_v1": "사슬 강화 I",
+  "item.forged_in_blocks.upgrade_chainmail_v2": "사슬 강화 II",
+  "item.forged_in_blocks.upgrade_chainmail_v3": "사슬 강화 III",
+
+  "item.forged_in_blocks.upgrade_iron_v1": "철 강화 I",
+  "item.forged_in_blocks.upgrade_iron_v2": "철 강화 II",
+  "item.forged_in_blocks.upgrade_iron_v3": "철 강화 III",
+
+  "item.forged_in_blocks.upgrade_gold_v1": "금 강화 I",
+  "item.forged_in_blocks.upgrade_gold_v2": "금 강화 II",
+  "item.forged_in_blocks.upgrade_gold_v3": "금 강화 III",
+
+  "item.forged_in_blocks.upgrade_diamond_v1": "다이아몬드 강화 I",
+  "item.forged_in_blocks.upgrade_diamond_v2": "다이아몬드 강화 II",
+  "item.forged_in_blocks.upgrade_diamond_v3": "다이아몬드 강화 III"
+}
