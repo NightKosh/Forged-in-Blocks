@@ -19,8 +19,8 @@ import static nightkosh.forged_in_blocks.ForgedInBlocks.LOGGER;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-@EventBusSubscriber(modid = ModInfo.ID)
-public class FIBEvents {
+@EventBusSubscriber(modid = FiBModInfo.ID)
+public class FiBEvents {
 
     @SubscribeEvent
     public static void onAddPackFindersEvent(AddPackFindersEvent event) {
@@ -38,7 +38,7 @@ public class FIBEvents {
             LOGGER.info("Loading recipe pack {}", folder);
         }
         event.addPackFinders(
-                fromNamespaceAndPath(ModInfo.ID, "data/" + ModInfo.ID + "/datapacks/" + folder),
+                fromNamespaceAndPath(FiBModInfo.ID, "data/" + FiBModInfo.ID + "/datapacks/" + folder),
                 PackType.SERVER_DATA,
                 Component.literal("Forged in Blocks: " + title),
                 PackSource.BUILT_IN,

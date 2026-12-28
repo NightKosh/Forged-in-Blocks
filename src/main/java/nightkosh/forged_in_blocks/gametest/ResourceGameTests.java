@@ -4,7 +4,7 @@ import com.google.gson.JsonParser;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.neoforged.fml.ModList;
-import nightkosh.forged_in_blocks.ModInfo;
+import nightkosh.forged_in_blocks.FiBModInfo;
 
 import javax.imageio.ImageIO;
 import java.io.IOException;
@@ -20,13 +20,13 @@ import java.util.List;
  */
 final class ResourceGameTests {
 
-    static final String PACK = "mod/" + ModInfo.ID + ":data/" + ModInfo.ID + "/datapacks/overrides";
+    static final String PACK = "mod/" + FiBModInfo.ID + ":data/" + FiBModInfo.ID + "/datapacks/overrides";
 
     static void checkModFiles(GameTestHelper helper) {
-        var contents = ModList.get().getModContainerById(ModInfo.ID).orElseThrow()
+        var contents = ModList.get().getModContainerById(FiBModInfo.ID).orElseThrow()
                 .getModInfo().getOwningFile().getFile().getContents();
-        for (var path : List.of("pack.mcmeta", "data/" + ModInfo.ID + "/datapacks/overrides/pack.mcmeta",
-                ModInfo.ID + ".mixins.json", "logo.png", "META-INF/neoforge.mods.toml")) {
+        for (var path : List.of("pack.mcmeta", "data/" + FiBModInfo.ID + "/datapacks/overrides/pack.mcmeta",
+                FiBModInfo.ID + ".mixins.json", "logo.png", "META-INF/neoforge.mods.toml")) {
             var file = contents.get(path);
             helper.assertTrue(file != null, "Missing mod file " + path);
             try (var stream = file.open()) {
@@ -48,10 +48,10 @@ final class ResourceGameTests {
 
     static void checkSmithingPack(GameTestHelper helper, boolean expected) {
         var server = helper.getLevel().getServer();
-        var pack = "mod/" + ModInfo.ID + ":data/" + ModInfo.ID + "/datapacks/smithing";
+        var pack = "mod/" + FiBModInfo.ID + ":data/" + FiBModInfo.ID + "/datapacks/smithing";
         helper.assertTrue(server.getPackRepository().getSelectedIds().contains(pack) == expected,
                 "Unexpected smithing pack selection");
-        var path = Identifier.fromNamespaceAndPath(ModInfo.ID, "recipe/upgrade/upgrade_copper_v1.json");
+        var path = Identifier.fromNamespaceAndPath(FiBModInfo.ID, "recipe/upgrade/upgrade_copper_v1.json");
         helper.assertTrue(server.getResourceManager().getResource(path).isPresent() == expected,
                 "Unexpected upgrade recipe availability");
     }

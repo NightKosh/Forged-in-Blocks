@@ -9,7 +9,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SmithingRecipeInput;
-import nightkosh.forged_in_blocks.ModInfo;
+import nightkosh.forged_in_blocks.FiBItems;
+import nightkosh.forged_in_blocks.FiBModInfo;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -41,7 +42,7 @@ final class CraftingGameTests {
             var wrong = new SmithingRecipeInput(template, base, extra ? ItemStack.EMPTY : fragment);
             helper.assertTrue(manager.getRecipeFor(RecipeType.SMITHING, wrong, level).isEmpty(), "Wrong cost for " + part);
             result.setDamageValue(10);
-            var iron = new ItemStack(nightkosh.forged_in_blocks.FIBItems.UPGRADE_IRON_V1.get());
+            var iron = new ItemStack(FiBItems.UPGRADE_IRON_V1.get());
             var next = new SmithingRecipeInput(iron, result, extra ? new ItemStack(Items.IRON_BLOCK) : ItemStack.EMPTY);
             var upgraded = manager.getRecipeFor(RecipeType.SMITHING, next, level).orElseThrow().value().assemble(next);
             helper.assertTrue(BuiltInRegistries.ITEM.getKey(upgraded.getItem()).equals(
@@ -59,11 +60,11 @@ final class CraftingGameTests {
             case 'I' -> new ItemStack(Items.IRON_INGOT);
             case 'C' -> new ItemStack(Items.IRON_CHAIN);
             case 'L' -> new ItemStack(Items.LEATHER);
-            case 'F' -> new ItemStack(nightkosh.forged_in_blocks.FIBItems.UPGRADE_CHAINMAIL_V1.get());
+            case 'F' -> new ItemStack(FiBItems.UPGRADE_CHAINMAIL_V1.get());
             default -> ItemStack.EMPTY;
         }).toList());
         var result = level.recipeAccess().getRecipeFor(RecipeType.CRAFTING, grid, level).orElseThrow().value().assemble(grid);
-        var expected = Identifier.fromNamespaceAndPath(ModInfo.ID, "upgrade_chainmail_v" + tier);
+        var expected = Identifier.fromNamespaceAndPath(FiBModInfo.ID, "upgrade_chainmail_v" + tier);
         helper.assertTrue(result.getCount() == 1 && BuiltInRegistries.ITEM.getKey(result.getItem()).equals(expected),
                 "Wrong chainmail upgrade V" + tier);
         return result;
@@ -154,7 +155,7 @@ final class CraftingGameTests {
                 var grid = CraftingInput.of(3, shape.length() / 3, shape.chars().mapToObj(c ->
                         c == ' ' ? ItemStack.EMPTY : new ItemStack(c == 'X' ? block : center)).toList());
                 template = manager.getRecipeFor(RecipeType.CRAFTING, grid, level).orElseThrow().value().assemble(grid);
-                var expected = Identifier.fromNamespaceAndPath(ModInfo.ID, "upgrade_" + metal + "_v" + tier);
+                var expected = Identifier.fromNamespaceAndPath(FiBModInfo.ID, "upgrade_" + metal + "_v" + tier);
                 helper.assertTrue(template.getCount() == 1 && expected.equals(BuiltInRegistries.ITEM.getKey(template.getItem())),
                         "Wrong template for " + name);
             }

@@ -6,7 +6,7 @@ package nightkosh.forged_in_blocks;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-public class ModInfo {
+public class FiBModInfo {
 
     public static final String ID = "forged_in_blocks";
 

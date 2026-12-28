@@ -12,7 +12,7 @@ import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.gametest.GameTestHooks;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import nightkosh.forged_in_blocks.FiBConfigs.RecipeMode;
-import nightkosh.forged_in_blocks.ModInfo;
+import nightkosh.forged_in_blocks.FiBModInfo;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -24,7 +24,7 @@ import java.util.function.Consumer;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-@EventBusSubscriber(modid = ModInfo.ID)
+@EventBusSubscriber(modid = FiBModInfo.ID)
 public final class ModGameTests {
 
     private static final Map<Identifier, Consumer<GameTestHelper>> TESTS = new LinkedHashMap<>();
@@ -81,7 +81,7 @@ public final class ModGameTests {
     }
 
     private static Identifier id(String path) {
-        return Identifier.fromNamespaceAndPath(ModInfo.ID, path);
+        return Identifier.fromNamespaceAndPath(FiBModInfo.ID, path);
     }
 
     @SubscribeEvent

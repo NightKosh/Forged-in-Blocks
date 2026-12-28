@@ -13,21 +13,21 @@ import org.apache.logging.log4j.Logger;
  * @author NightKosh
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
-@Mod(ModInfo.ID)
+@Mod(FiBModInfo.ID)
 public class ForgedInBlocks {
 
     public static ForgedInBlocks INSTANCE;
 
-    public static final Logger LOGGER = LogManager.getLogger(ModInfo.ID);
+    public static final Logger LOGGER = LogManager.getLogger(FiBModInfo.ID);
 
     public ForgedInBlocks(IEventBus eventBus, ModContainer container) {
         INSTANCE = this;
 
         FiBConfigs.migrateRecipeMode();
-        container.registerConfig(ModConfig.Type.LOCAL, FiBConfigs.SPEC, ModInfo.ID + ".toml");
+        container.registerConfig(ModConfig.Type.LOCAL, FiBConfigs.SPEC, FiBModInfo.ID + ".toml");
 
-        FIBItems.register(eventBus);
-        FIBTabs.register(eventBus);
+        FiBItems.register(eventBus);
+        FiBTabs.register(eventBus);
     }
 
 }

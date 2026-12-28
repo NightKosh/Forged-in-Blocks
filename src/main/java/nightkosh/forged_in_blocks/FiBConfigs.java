@@ -60,7 +60,7 @@ public class FiBConfigs {
 
     public static void migrateRecipeMode() {
         // Should be run before NeoForge removes unrecognized keys during config validation.
-        var path = FMLPaths.CONFIGDIR.get().resolve(ModInfo.ID + ".toml");
+        var path = FMLPaths.CONFIGDIR.get().resolve(FiBModInfo.ID + ".toml");
         if (Files.isRegularFile(path)) {
             try (var config = CommentedFileConfig.builder(path).sync().build()) {
                 config.load();
