@@ -2,11 +2,16 @@ package nightkosh.forged_in_blocks.gametest;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.SmithingTemplateItem;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipePropertySet;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SmithingRecipeInput;
 import nightkosh.forged_in_blocks.FiBItems;
@@ -23,10 +28,40 @@ import java.util.List;
  */
 final class CraftingGameTests {
 
+    private static void checkHint(GameTestHelper helper, SmithingRecipeInput input, ItemStack result) {
+        if (input.template().isEmpty()) return;
+        var item = input.template().getItem();
+        helper.assertTrue(item instanceof SmithingTemplateItem, "Expected smithing template " + item);
+        var template = (SmithingTemplateItem) item;
+        var base = input.base().getHoverName().getString();
+        var lines = new ArrayList<Component>();
+        template.appendHoverText(input.template(), Item.TooltipContext.EMPTY, TooltipDisplay.DEFAULT,
+                lines::add, TooltipFlag.NORMAL);
+        helper.assertTrue(lines.stream().anyMatch(line -> line.getString().contains(base))
+                && template.getBaseSlotDescription().getString().contains(base), "Missing base hint for " + base);
+        var hint = template.getAdditionSlotDescription().getString();
+        helper.assertTrue(hint.contains(result.getHoverName().getString()) == !input.addition().isEmpty(), "Wrong addition hint for " + base);
+        if (!input.addition().isEmpty()) {
+            var addition = input.addition().getHoverName().getString();
+            var mapping = addition + " → " + result.getHoverName().getString();
+            helper.assertTrue(hint.contains(mapping) && lines.stream().anyMatch(line -> line.getString().trim().equals(mapping)),
+                    "Missing ingredient hint for " + addition);
+        }
+    }
+
     static void chainmail(GameTestHelper helper) {
         var level = helper.getLevel();
         var manager = level.recipeAccess();
         var fragment = weave(helper, 1, "ICICLCICI");
+        helper.assertTrue(!manager.propertySet(RecipePropertySet.SMITHING_TEMPLATE).test(fragment)
+                && manager.propertySet(RecipePropertySet.SMITHING_ADDITION).test(fragment),
+                "Chainmail I must only fit the addition slot");
+        var hints = new ArrayList<Component>();
+        fragment.getItem().appendHoverText(fragment, Item.TooltipContext.EMPTY, TooltipDisplay.DEFAULT,
+                hints::add, TooltipFlag.NORMAL);
+        helper.assertTrue(hints.size() == 3 && hints.getFirst().getString().equals(
+                Component.translatable("item.minecraft.smithing_template.applies_to").getString()),
+                "Unexpected template or ingredient section for chainmail I");
         var small = weave(helper, 2, " F FLF I ");
         var large = weave(helper, 3, "FFFFLF F ");
         for (String part : List.of("boots", "helmet", "leggings", "chestplate")) {
@@ -34,9 +69,12 @@ final class CraftingGameTests {
             boolean extra = part.equals("helmet") || part.equals("chestplate");
             var base = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace("leather_" + part)));
             base.setDamageValue(10);
+            helper.assertTrue(hints.stream().anyMatch(line -> line.getString().trim().equals(base.getHoverName().getString())) == extra,
+                    "Incorrect chainmail fragment hint for " + part);
             var template = heavy ? large : small;
             var input = new SmithingRecipeInput(template, base, extra ? fragment : ItemStack.EMPTY);
             var result = manager.getRecipeFor(RecipeType.SMITHING, input, level).orElseThrow().value().assemble(input);
+            checkHint(helper, input, result);
             helper.assertTrue(BuiltInRegistries.ITEM.getKey(result.getItem()).equals(
                     Identifier.withDefaultNamespace("chainmail_" + part)) && !result.isDamaged(), "Wrong chainmail " + part);
             var wrong = new SmithingRecipeInput(template, base, extra ? ItemStack.EMPTY : fragment);
@@ -45,6 +83,7 @@ final class CraftingGameTests {
             var iron = new ItemStack(FiBItems.UPGRADE_IRON_V1.get());
             var next = new SmithingRecipeInput(iron, result, extra ? new ItemStack(Items.IRON_BLOCK) : ItemStack.EMPTY);
             var upgraded = manager.getRecipeFor(RecipeType.SMITHING, next, level).orElseThrow().value().assemble(next);
+            checkHint(helper, next, upgraded);
             helper.assertTrue(BuiltInRegistries.ITEM.getKey(upgraded.getItem()).equals(
                     Identifier.withDefaultNamespace("iron_" + part)) && !upgraded.isDamaged(), "Wrong iron " + part);
             var wrongCost = new SmithingRecipeInput(iron, result, extra ? ItemStack.EMPTY : new ItemStack(Items.IRON_BLOCK));
@@ -164,6 +203,7 @@ final class CraftingGameTests {
             var match = manager.getRecipeFor(RecipeType.SMITHING, input, level);
             helper.assertTrue(match.isPresent(), "Missing smithing recipe for " + name);
             var result = match.orElseThrow().value().assemble(input);
+            checkHint(helper, input, result);
             helper.assertTrue(Identifier.withDefaultNamespace(name).equals(BuiltInRegistries.ITEM.getKey(result.getItem()))
                     && !result.isDamaged(), "Wrong or damaged smithing result for " + name);
             var wrong = new SmithingRecipeInput(template, base, extra ? ItemStack.EMPTY : new ItemStack(block));
