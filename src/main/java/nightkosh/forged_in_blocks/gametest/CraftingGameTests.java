@@ -75,6 +75,7 @@ final class CraftingGameTests {
             var input = new SmithingRecipeInput(template, base, extra ? fragment : ItemStack.EMPTY);
             var result = manager.getRecipeFor(RecipeType.SMITHING, input, level).orElseThrow().value().assemble(input);
             checkHint(helper, input, result);
+            SmithingComponentChecks.check(helper, input, result.getItem());
             helper.assertTrue(BuiltInRegistries.ITEM.getKey(result.getItem()).equals(
                     Identifier.withDefaultNamespace("chainmail_" + part)) && !result.isDamaged(), "Wrong chainmail " + part);
             var wrong = new SmithingRecipeInput(template, base, extra ? ItemStack.EMPTY : fragment);
@@ -84,6 +85,7 @@ final class CraftingGameTests {
             var next = new SmithingRecipeInput(iron, result, extra ? new ItemStack(Items.IRON_BLOCK) : ItemStack.EMPTY);
             var upgraded = manager.getRecipeFor(RecipeType.SMITHING, next, level).orElseThrow().value().assemble(next);
             checkHint(helper, next, upgraded);
+            SmithingComponentChecks.check(helper, next, upgraded.getItem());
             helper.assertTrue(BuiltInRegistries.ITEM.getKey(upgraded.getItem()).equals(
                     Identifier.withDefaultNamespace("iron_" + part)) && !upgraded.isDamaged(), "Wrong iron " + part);
             var wrongCost = new SmithingRecipeInput(iron, result, extra ? ItemStack.EMPTY : new ItemStack(Items.IRON_BLOCK));
@@ -204,6 +206,7 @@ final class CraftingGameTests {
             helper.assertTrue(match.isPresent(), "Missing smithing recipe for " + name);
             var result = match.orElseThrow().value().assemble(input);
             checkHint(helper, input, result);
+            SmithingComponentChecks.check(helper, input, result.getItem());
             helper.assertTrue(Identifier.withDefaultNamespace(name).equals(BuiltInRegistries.ITEM.getKey(result.getItem()))
                     && !result.isDamaged(), "Wrong or damaged smithing result for " + name);
             var wrong = new SmithingRecipeInput(template, base, extra ? ItemStack.EMPTY : new ItemStack(block));
