@@ -17,11 +17,11 @@ import static nightkosh.forged_in_blocks.ForgedInBlocks.LOGGER;
 @Mixin(AnvilScreen.class)
 public class NoExpLimitAnvilScreen {
 
-    @ModifyConstant(method = "renderLabels", constant = @Constant(intValue = 40))
-    private int forged_in_blocks$renderLabels(int originalConstant) {
+    @ModifyConstant(method = "extractLabels", constant = @Constant(intValue = 40), require = 1)
+    private int forged_in_blocks$extractLabels(int originalConstant) {
         if (FiBConfigs.ANVIL_NO_EXP_LIMIT.get()) {
             if (FiBConfigs.DEBUG_MODE.get()) {
-                LOGGER.info("Anvil Screen renderLabels method triggered. Going to remove experience limit");
+                LOGGER.info("Anvil Screen extractLabels method triggered. Going to remove experience limit.");
             }
             return Integer.MAX_VALUE;
         } else {

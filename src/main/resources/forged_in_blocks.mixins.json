@@ -4,9 +4,10 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "UnbreakableAnvilMixin",
-    "NoExpLimitAnvilScreen",
     "NoExpLimitAnvilMenu"
   ],
-  "client": [],
+  "client": [
+    "NoExpLimitAnvilScreen"
+  ],
   "server": []
 }
