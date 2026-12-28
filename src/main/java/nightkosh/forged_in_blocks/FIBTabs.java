@@ -21,7 +21,7 @@ public class FIBTabs {
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ADVANCED_FISHING_TAB =
             TABS.register("forged_in_blocks", () -> CreativeModeTab.builder()
-                    .icon(() -> new ItemStack(FIBItems.UPGRADE_DIAMOND_V1.get()))
+                    .icon(() -> new ItemStack(FIBItems.UPGRADE_CHAINMAIL_V1.get()))
                     .title(Component.translatable("tab.forged_in_blocks"))
                     .displayItems((parameters, output) -> {
 
