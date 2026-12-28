@@ -33,6 +33,7 @@ public final class ModGameTests {
         var mode = RecipeMode.valueOf(System.getProperty("forged_in_blocks.testMode", "BLOCKS"));
         TESTS.put(id("config/recipe_mode"), helper -> ConfigGameTests.recipeMode(helper, mode));
         TESTS.put(id("config/migration"), ConfigGameTests::migration);
+        TESTS.put(id("config/anvil_price_ranges"), ConfigGameTests::anvilPriceRanges);
         TESTS.put(id("recipe_book/upgrades"), helper -> UpgradeBookGameTests.check(helper, mode));
         for (var recipe : CraftingGameTests.recipes()) {
             TESTS.put(id("craft/" + recipe.name()), helper -> {

@@ -1,5 +1,6 @@
 package nightkosh.forged_in_blocks.gametest;
 
+import com.electronwill.nightconfig.core.CommentedConfig;
 import com.electronwill.nightconfig.core.Config;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -18,6 +19,29 @@ import nightkosh.forged_in_blocks.FiBConfigs;
  * @license Lesser GNU Public License v3 (http://www.gnu.org/licenses/lgpl.html)
  */
 final class ConfigGameTests {
+
+    static void anvilPriceRanges(GameTestHelper helper) {
+        var config = CommentedConfig.inMemory();
+        var xp = FiBConfigs.ANVIL_REPAIR_PRICE.getPath();
+        var materials = FiBConfigs.ANVIL_REPAIR_MATERIAL_PRICE.getPath();
+        FiBConfigs.SPEC.correct(config);
+        helper.assertTrue(Integer.valueOf(1).equals(config.get(xp)) && Integer.valueOf(1).equals(config.get(materials)),
+                "Unexpected default repair costs");
+        config.set(xp, 32767);
+        config.set(materials, 64);
+        helper.assertTrue(FiBConfigs.SPEC.isCorrect(config), "Maximum repair prices rejected");
+        for (var path : java.util.List.of(xp, materials)) {
+            int max = path.equals(xp) ? 32767 : 64;
+            for (int invalid : new int[]{-1, 0, max + 1}) {
+                config.set(path, invalid);
+                helper.assertTrue(!FiBConfigs.SPEC.isCorrect(config), "Accepted " + invalid + " for " + path);
+                FiBConfigs.SPEC.correct(config);
+                int corrected = config.get(path);
+                helper.assertTrue(corrected >= 1 && corrected <= max, "Incorrect repair price for " + path);
+            }
+        }
+        helper.succeed();
+    }
 
     static void customPrices(GameTestHelper helper) {
         withPrices(() -> AnvilGameTests.repair(helper));
