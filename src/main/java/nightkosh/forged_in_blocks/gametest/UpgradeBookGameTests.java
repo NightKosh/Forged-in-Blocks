@@ -36,7 +36,7 @@ final class UpgradeBookGameTests {
             checkIngredient(helper, Items.DIAMOND, "diamond");
             checkIngredient(helper, Items.LEATHER, "copper", "chainmail");
             checkIngredient(helper, Items.IRON_CHAIN, "chainmail");
-            checkIngredient(helper, FiBItems.UPGRADE_CHAINMAIL_V1.get(), "chainmail");
+            checkIngredient(helper, FiBItems.UPGRADE_CHAINMAIL_V1.get());
             checkIngredient(helper, Items.STICK);
         }
         helper.succeed();
