@@ -35,6 +35,8 @@ public final class ModGameTests {
         TESTS.put(id("config/migration"), ConfigGameTests::migration);
         TESTS.put(id("config/anvil_price_ranges"), ConfigGameTests::anvilPriceRanges);
         TESTS.put(id("recipe_book/upgrades"), helper -> UpgradeBookGameTests.check(helper, mode));
+        TESTS.put(id("assets/translations"), ItemAssetGameTests::translations);
+        TESTS.put(id("assets/models"), ItemAssetGameTests::models);
         for (var recipe : CraftingGameTests.recipes()) {
             TESTS.put(id("craft/" + recipe.name()), helper -> {
                 switch (mode) {
