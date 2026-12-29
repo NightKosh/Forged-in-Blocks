@@ -81,26 +81,6 @@ final class ConfigGameTests {
         helper.succeed();
     }
 
-    static void migration(GameTestHelper helper) {
-        var legacy = "Configs for Forged in Blocks Mod.Override armors/weapons/tools crafting recipes";
-        var mode = "Configs for Forged in Blocks Mod.RecipeMode";
-        var config = Config.inMemory();
-        helper.assertTrue(!FiBConfigs.migrateRecipeMode(config), "Empty config changed");
-        for (boolean enabled : new boolean[]{true, false}) {
-            config.clear();
-            config.set(legacy, enabled);
-            var expected = enabled ? "BLOCKS" : "VANILLA";
-            helper.assertTrue(FiBConfigs.migrateRecipeMode(config) && expected.equals(config.get(mode))
-                    && !config.contains(legacy), "Failed to migrate legacy setting to " + expected);
-            helper.assertTrue(!FiBConfigs.migrateRecipeMode(config), "Repeated migration changed config");
-        }
-        config.set(mode, "SMITHING");
-        config.set(legacy, false);
-        helper.assertTrue(!FiBConfigs.migrateRecipeMode(config) && "SMITHING".equals(config.get(mode)),
-                "Legacy setting overrode explicit recipe mode");
-        helper.succeed();
-    }
-
     static void vanillaRepair(GameTestHelper helper) {
         var menu = new AnvilMenu(1, helper.makeMockPlayer(GameType.SURVIVAL).getInventory());
         var tool = AnvilGameTests.damagedPickaxe();

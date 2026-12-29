@@ -23,7 +23,6 @@ public class ForgedInBlocks {
     public ForgedInBlocks(IEventBus eventBus, ModContainer container) {
         INSTANCE = this;
 
-        FiBConfigs.migrateRecipeMode();
         container.registerConfig(ModConfig.Type.LOCAL, FiBConfigs.SPEC, FiBModInfo.ID + ".toml");
 
         FiBItems.register(eventBus);

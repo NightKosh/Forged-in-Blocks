@@ -60,30 +60,4 @@ public class FiBConfigs {
         SPEC = BUILDER.build();
     }
 
-    public static void migrateRecipeMode() {
-        // Should be run before NeoForge removes unrecognized keys during config validation.
-        var path = FMLPaths.CONFIGDIR.get().resolve(FiBModInfo.ID + ".toml");
-        if (Files.isRegularFile(path)) {
-            try (var config = CommentedFileConfig.builder(path).sync().build()) {
-                config.load();
-                if (migrateRecipeMode(config)) {
-                    config.save();
-                }
-            } catch (RuntimeException e) {
-                ForgedInBlocks.LOGGER.warn("Could not migrate recipe mode in {}", path, e);
-            }
-        }
-    }
-
-    //TODO remove after a few updates
-    public static boolean migrateRecipeMode(Config config) {
-        var legacy = SECTION + ".Override armors/weapons/tools crafting recipes";
-        var mode = SECTION + ".RecipeMode";
-        if (config.contains(mode) || !(config.get(legacy) instanceof Boolean enabled)) {
-            return false;
-        }
-        config.set(mode, (enabled ? RecipeMode.BLOCKS : RecipeMode.VANILLA).name());
-        config.remove(legacy);
-        return true;
-    }
 }
